@@ -96,7 +96,7 @@ function finish(s) {
           <li><i aria-hidden="true"></i><div><b>Stretch routines PDF</b><small>A daily stretch routine and a rest-day stretch routine</small></div><em>Free</em></li>
         </ul>
         <a class="cta blue" href="/stretch">See the program</a>
-        <p class="micro">$48 launch price until Sun Nov 29</p>
+        <p class="micro">$68 · One payment · No subscription</p>
       </div>
       <a class="reel" href="#">Try another skill</a>
     </div>
