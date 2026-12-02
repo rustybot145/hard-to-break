@@ -9,7 +9,7 @@
 <meta name="description" content="Your first handstand, front lever or muscle-up. Joshua Heald's free step-by-step guide: every step, how much to do, and when to move on.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="guide.css?v=5">
+<link rel="stylesheet" href="guide.css?v=6">
 </head>
 <body>
 <!-- Top nav on every skill screen (hidden on the home screen): Home = back to the skill list from any step, each tab = that skill's first page -->
@@ -39,34 +39,8 @@
   <button class="pop-x" type="button" data-pop-close aria-label="Close and start the free guide">&times;</button>
 </dialog>
 
-<!-- Waitlist: email only. waitlist.js posts it to /api/waitlist (saved in Resend), then shows the bonus reward -->
-<dialog class="join" data-join-box aria-labelledby="join-h">
-  <form class="join-form" data-join-form novalidate>
-    <p class="eyebrow">Launches Sunday</p>
-    <h2 id="join-h">Join the <em>waitlist</em></h2>
-    <p>Put in your email and we'll send you the checkout the moment it drops.</p>
-    <label class="join-field"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@email.com"></label>
-    <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="join-error" data-join-error role="alert" hidden></p>
-    <button class="cta" type="submit">Join the waitlist</button>
-    <p class="consent">By joining, you agree to get emails from Joshua Heald about the Hard to Break Program, including the launch checkout link. Unsubscribe anytime. <a href="privacy">Privacy Policy</a></p>
-  </form>
-  <div class="join-done" data-join-done hidden>
-    <p class="eyebrow">You're on the waitlist</p>
-    <h2>You unlocked <em class="purple-text">2 free bonuses</em></h2>
-    <ul class="ledger bonus purple">
-      <li><i aria-hidden="true"></i><div><b>Stretch routines PDF</b><small>A daily stretch routine and a rest-day stretch routine</small></div><em>Free</em></li>
-      <li><i aria-hidden="true"></i><div><b>Bonus video module</b><small>Post-training stretching and rest-day mobility, on video</small></div><em>Free</em></li>
-    </ul>
-    <p><b>Launching Sunday.</b> When it drops, we'll email you the checkout. Check out from that email and both bonuses are yours.</p>
-    <button class="cta" type="button" data-join-close>Done</button>
-  </div>
-  <button class="join-x" type="button" data-join-close aria-label="Close">&times;</button>
-</dialog>
-
 <script src="inapp.js?v=3"></script>
-<script src="vsl.js?v=3"></script>
-<script src="waitlist.js?v=3"></script>
-<script type="module" src="guide.js?v=7"></script>
+<script src="vsl.js?v=4"></script>
+<script type="module" src="guide.js?v=8"></script>
 </body>
 </html>

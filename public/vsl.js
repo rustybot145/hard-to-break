@@ -53,4 +53,8 @@ if (vsl) {
   };
   btn.addEventListener("click", (e) => { e.stopPropagation(); tap(); });
   vsl.addEventListener("click", tap);
+  // keyboard: the video itself is the play/pause/sound control (the button hides while it plays with sound)
+  vsl.tabIndex = 0;
+  vsl.setAttribute("aria-label", "Josh's video. Press Enter to play, pause or turn on sound");
+  vsl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } });
 }

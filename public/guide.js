@@ -124,10 +124,9 @@ app.addEventListener("click", (e) => {
 });
 
 // One-time popup: clicking handstand, front lever or muscle-up on the home screen opens Josh's video over that skill's
-// first page, with "Join the waitlist" (waitlist.js). Never on a refresh, shared link or Back. Closing it any way marks it seen in this browser; anyone already on the waitlist never gets it.
+// first page, with a link to the program (/stretch). Never on a refresh, shared link or Back. Closing it any way marks it seen in this browser.
 const SEEN = "h2b-offer";
-const onList = () => { try { return localStorage.getItem("h2b-waitlist") === "1"; } catch { return false; } };
-const offerSeen = () => { try { return onList() || localStorage.getItem(SEEN) === "gone"; } catch { return true; } };
+const offerSeen = () => { try { return localStorage.getItem(SEEN) === "gone"; } catch { return true; } };
 const pop = document.querySelector("[data-pop]"), popVideo = pop.querySelector("[data-vsl]");
 const openPop = () => { if (pop.open) return; pop.showModal(); popVideo.start(); };
 pop.addEventListener("close", () => { popVideo.stop(); try { localStorage.setItem(SEEN, "gone"); } catch {} });

@@ -19,7 +19,8 @@
 
 .test h1 { font-size: clamp(2.1rem, 9vw, 3.2rem); line-height: 1.04; }
 .test h1 em { display: block; font-size: 1.2em; margin-top: .06em; rotate: -2deg; transform-origin: left; }
-.test h2 { font-size: clamp(2rem, 9.5vw, 3rem); margin: 2px 0 10px; color: var(--accent); }
+/* the question title is the page's h1 while a question is on screen (one h1 per screen for screen readers); styled as before */
+.test h2, .test h1.q { font-size: clamp(2rem, 9.5vw, 3rem); line-height: 1.02; margin: 2px 0 10px; color: var(--accent); }
 .test h3 { font: 600 .9rem/1 var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
 .lead { color: var(--mute); margin: 18px 0 0; font-size: 1.06rem; }
 .lead b, .note b { color: var(--ink); font-weight: 600; }
@@ -276,7 +277,7 @@ body:has(#result[hidden]) footer { display: none; }
 .typing .meter { margin-top: 12px; padding: 14px 14px 12px; }
 .typing .ask { margin-bottom: 8px; font-size: 1.05rem; }
 .typing .progress { margin-bottom: 14px; }
-.typing h2 { margin-bottom: 6px; }
+.typing h2, .typing h1.q { margin-bottom: 6px; }
 
 /* ticking off: the number is the checkbox */
 .ex .n {
