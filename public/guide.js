@@ -1,9 +1,12 @@
-// Free guide: home (pick a skill) → skill intro → one step per screen → finish + program button.
+// Free guide: home (pick a skill) → skill intro → one step per screen → finish: PDF, program offer, optional review link.
+// No popup or promo video anywhere before the finish screen: the guide has to feel completely free.
 // The place lives in the URL hash (#handstand/3), so Back, refresh and shared links all work.
 import { SKILLS } from "./guide-data.js";
 
 const app = document.getElementById("app");
 const topBar = document.querySelector("[data-top]");
+// the free product's Whop page, where members can leave a review (optional link on the finish screen, never a popup)
+const REVIEW = "https://whop.com/hard-2-break-program/hard-2-break/";
 const nb = (t) => t.replace(/-/g, "&#8209;");
 
 // TikTok's in-app browser throws any video it plays into its fullscreen player, so there the step clips never start on their
@@ -19,7 +22,7 @@ function home() {
   app.className = "home";
   app.innerHTML = `
     <img class="logo" src="media/logo.png" alt="Hard 2 Break" width="150" height="150">
-    <p class="eyebrow">Free guide · Joshua Heald</p>
+    <p class="eyebrow">100% free guide · Joshua Heald</p>
     <h1>Pick your<em>first skill</em></h1>
     <p class="sub">Every step from my three most&#8209;watched tutorials, plus two extra steps on each. How much to do, and when you're ready for the next step.</p>
     <ul class="skills">${SKILLS.map((s) => `<li><a href="#${s.id}">
@@ -98,6 +101,7 @@ function finish(s) {
         <a class="cta blue" href="/stretch">See the program</a>
         <p class="micro">$68 · One payment · No subscription</p>
       </div>
+      <p class="review">Did this guide help you? <a href="${REVIEW}" target="_blank" rel="noopener">Leave me a quick review</a>. It helps more people find it.</p>
       <a class="reel" href="#">Try another skill</a>
     </div>
     ${bar(s, n + 1)}`;
@@ -123,19 +127,6 @@ app.addEventListener("click", (e) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
 
-// One-time popup: clicking handstand, front lever or muscle-up on the home screen opens Josh's video over that skill's
-// first page, with a link to the program (/stretch). Never on a refresh, shared link or Back. Closing it any way marks it seen in this browser.
-const SEEN = "h2b-offer";
-const offerSeen = () => { try { return localStorage.getItem(SEEN) === "gone"; } catch { return true; } };
-const pop = document.querySelector("[data-pop]"), popVideo = pop.querySelector("[data-vsl]");
-const openPop = () => { if (pop.open) return; pop.showModal(); popVideo.start(); };
-pop.addEventListener("close", () => { popVideo.stop(); try { localStorage.setItem(SEEN, "gone"); } catch {} });
-pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); }); // a click off the video and button
-pop.querySelector("[data-pop-close]").addEventListener("click", () => pop.close());
-addEventListener("hashchange", () => { if (pop.open) pop.close(); });
-let picked = false; // set by a click on a skill card, used by the route() that click triggers
-app.addEventListener("click", (e) => { if (e.target.closest(".skills a")) picked = true; });
-
 function route() {
   const [id, raw] = location.hash.slice(1).split("/");
   const s = SKILLS.find((x) => x.id === id);
@@ -147,9 +138,7 @@ function route() {
     const i = Math.min(Math.max(parseInt(raw, 10) || 0, 0), n + 1);
     document.title = `${s.name} · Hard 2 Break`;
     if (i === 0) intro(s); else if (i > n) finish(s); else step(s, i);
-    if (picked && !offerSeen()) openPop();
   }
-  picked = false;
   scrollTo(0, 0);
   // Safari ignores the muted attribute on videos added through innerHTML, so set the property and retry once it can play
   app.querySelectorAll("video").forEach((v) => {

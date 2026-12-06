@@ -7,7 +7,7 @@ Everything online at **https://www.hardtobreakprogram.com** for Josh Heald's **H
 | `/` | Main sales page | `plan_G1ImiXXj5pKK3` |
 | `/stretch` | Sales page for people coming from the free guide (+ stretch routines, blue) | `plan_QEyMeXVQDgVlu` |
 | `/bonus` | Sales page with the 2 bonuses, linked from the waitlist emails and stories (purple) | `plan_260bpocwoYkFm` |
-| `/guide` | Free step-by-step guide (handstand, front lever, muscle-up, from his public reels only). The first skill picked opens a one-time popup with Josh's video and a link to `/stretch` | |
+| `/guide` | Free step-by-step guide (handstand, front lever, muscle-up, from his public reels only). No popup or promo video: it reads as completely free. The finish screen has the PDF, the program offer (→ `/stretch`) and an optional review link (Whop free product page) | |
 | `/builder`, `/gear`, `/recovery` | Tools embedded in the Whop program (Workout Builder, Recommended Gear, Stretch Routines). Only whop.com may frame them | |
 | `/terms`, `/privacy` | Terms of Use and Privacy Policy | |
 
@@ -26,7 +26,7 @@ public/
   pdf/                                   free guide PDFs, one per skill (built by pdf.mjs)
   builder.*, gear.*, recovery.*          Whop tools
   clips/                                 demo clips (m*- lessons, g-* free guide from reels, dw-/r- stretch)
-  media/                                 logo, icon, sales video (promo.mp4, no price) and the guide popup video (offer.mp4)
+  media/                                 logo, icon, sales video (promo.mp4, no price)
 pdf.mjs        rebuilds public/pdf/ from guide-data.js with headless Chrome. Run `node pdf.mjs` after any guide-data.js edit
 serve.py       local preview with byte ranges and clean URLs: python3 serve.py 4350
 vercel.json    clean URLs, redirects, strict CSP + security headers; t.whop.tw allowed for the pixel
@@ -35,7 +35,7 @@ vercel.json    clean URLs, redirects, strict CSP + security headers; t.whop.tw a
 No build step, no server code and no dependencies. Plain HTML, CSS and JS.
 
 ## Accessibility
-Checked with axe-core (WCAG 2.2 AA) at phone and laptop sizes, including the guide popup, guide finish screen and builder questions. Keep it that way:
+Checked with axe-core (WCAG 2.2 AA) at phone and laptop sizes, including the guide finish screen and builder questions. Keep it that way:
 - White text on a colored button needs 4.5:1 contrast (the blue is `#106dff`, the purple `#904bff` for that reason).
 - One `h1` per screen, every control reachable by keyboard with a visible `:focus-visible` ring, motion off under `prefers-reduced-motion`.
 
