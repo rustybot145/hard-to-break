@@ -5,6 +5,8 @@
 //   lessons:  each lesson's exercises, in order; `weeks` is Joshua's minimum time on it
 //   rx:       a string, or a function of { v: test numbers, w: body weight in lb, level } for lines that adapt.
 //             Only Joshua's own options are used (his band, his easier version, his "add weight once 10 is easy").
+//             His numbers are the goal: builder.js dose() starts beginners and "some experience" lower and builds to them.
+//             Hard skill moves say "build up to" and unlock one step at a time, as he teaches them (2026-12-06 volume fix).
 //   clip:     clips/<clip>.mp4 + .jpg, a few seconds of Joshua doing it, cut from the lesson video
 
 // The 5 optional quick tests, and the target that counts as "has it"
@@ -61,11 +63,11 @@ const MODULES = {
     title: "The Handstand", color: "#5b9dff", weeks: 6, freq: 2, sessions: ["Handstand"], rest: "90 seconds between sets",
     lessons: [
       { title: "Wall Handstand", weeks: 3, items: [
-        { s: 0, name: "Elevated pike hold", clip: "m4-elevated-pike-hold", rx: "3 × 30s" },
+        { s: 0, name: "Elevated pike hold", clip: "m4-elevated-pike-hold", rx: "3 holds. Build up to 30s before you move on." },
         { s: 0, name: "Elevated pike leg raises", clip: "m4-elevated-pike-leg-raises", rx: "3 × 10 per leg" },
         { s: 0, name: "Wall climbs", clip: "m4-wall-climbs", rx: "3 × 10, hold 2 to 5s" },
         { s: 0, name: "Pike kick-up to the wall", clip: "m4-pike-kick-up-to-the-wall", rx: "3 × 5 per leg" },
-        { s: 0, name: "Wall handstand", clip: "m4-wall-handstand", rx: "3 × 30s" },
+        { s: 0, name: "Wall handstand", clip: "m4-wall-handstand", rx: "3 holds. Build up to 30s. Kick down when you get tired." },
       ] },
       { title: "Freestanding Balance", weeks: 3, items: [
         { s: 0, name: "Heel taps", clip: "m4-heel-taps", rx: "3 × 10" },
@@ -82,19 +84,19 @@ const MODULES = {
     lessons: [
       { title: "Muscle-Up Strength", weeks: 2, items: [
         { s: 0, name: "Rock from the L position", clip: "m5-rock-from-the-l-position", rx: "3 × 10" },
-        { s: 0, name: "L-sit pull-ups to the chest", clip: "m5-l-sit-pull-ups-to-the-chest", rx: "3 × 10" },
+        { s: 0, name: "L-sit pull-ups to the chest", clip: "m5-l-sit-pull-ups-to-the-chest", rx: "3 × 10. Can't get 10? Do as many as you can, rest, go again." },
         { s: 0, name: "Lat pulldown with press-down", clip: "m5-lat-pulldown-with-press-down", weight: true, rx: (c) => (c.w ? `3 × 10. Build to ${Math.round(c.w / 2)} lb (half your body weight).` : "3 × 10. Build to half your body weight.") },
         { s: 0, name: "Straight-bar dips to the chest line", clip: "m5-straight-bar-dips-to-the-chest-line", rx: "3 × 10" },
       ] },
       { title: "The Transition", weeks: 2, items: [
         { s: 0, name: "Strength work from lesson 1", rx: "3 × 10 each, first" },
-        { s: 0, name: "Swing into a chest-to-bar pull-up", clip: "m5-swing-into-a-chest-to-bar-pull-up", rx: "10 reps" },
-        { s: 0, name: "Slow eccentric muscle-up", clip: "m5-slow-eccentric-muscle-up", rx: "10 reps" },
-        { s: 0, name: "Eccentric into a chest-to-bar pull-up", clip: "m5-eccentric-into-a-chest-to-bar-pull-up", rx: "10 reps" },
+        { s: 0, name: "Swing into a chest-to-bar pull-up", clip: "m5-swing-into-a-chest-to-bar-pull-up", rx: "3 sets, a few clean reps each" },
+        { s: 0, name: "Slow eccentric muscle-up", clip: "m5-slow-eccentric-muscle-up", rx: "3 sets of 3 to 5, as slow as you can. Build up to 10." },
+        { s: 0, name: "Eccentric into a chest-to-bar pull-up", clip: "m5-eccentric-into-a-chest-to-bar-pull-up", rx: "3 sets of 3 to 5. Build up to 10." },
       ] },
       { title: "Clean Reps", weeks: 2, items: [
         { s: 0, name: "Strength work from lesson 1", rx: "3 × 10 each, first" },
-        { s: 0, name: "Clean muscle-ups", clip: "m5-clean-muscle-ups", rx: "3 × 10, clean reps only" },
+        { s: 0, name: "Clean muscle-ups", clip: "m5-clean-muscle-ups", rx: "3 sets, clean reps only. Stop when one arm goes over first. Build to 10." },
       ] },
     ],
   },
@@ -111,9 +113,9 @@ const MODULES = {
         { s: 0, name: "Lesson 1 work as your warm-up", rx: "1 round" },
         { s: 0, name: "Single-leg negatives", clip: "m6-single-leg-negatives", rx: "3 × 10 per leg" },
         { s: 0, name: "Single-leg hold", clip: "m6-single-leg-hold", rx: "3 × 15s per leg" },
-        { s: 0, name: "Straddle negatives", clip: "m6-straddle-negatives", rx: "3 × 10" },
-        { s: 0, name: "Straddle hold", clip: "m6-straddle-hold", rx: "3 × 15s" },
-        { s: 0, name: "Full negatives", clip: "m6-full-negatives", rx: "3 × 5" },
+        { s: 0, name: "Straddle negatives", clip: "m6-straddle-negatives", rx: "3 × 10, once your single-leg work needs no band. A band on each leg if you need it." },
+        { s: 0, name: "Straddle hold", clip: "m6-straddle-hold", rx: "3 × 15s, once your straddle negatives need no band" },
+        { s: 0, name: "Full negatives", clip: "m6-full-negatives", rx: "3 × 5, once your straddle work needs no band. Band at the knees if you need it." },
       ] },
       { title: "Full Dragon Flag", weeks: 3, items: [
         { s: 0, name: "Lesson 1 and 2 work", rx: "1 round" },
@@ -132,9 +134,9 @@ const MODULES = {
         { s: 0, name: "Headstand reverse leg lifts", clip: "m7-headstand-reverse-leg-lifts", rx: "3 × 10. Tuck, then single leg, then straddle, then full." },
       ] },
       { title: "Pike Press", weeks: 3, items: [
-        { s: 0, name: "Reverse leg lift into a wall handstand", clip: "m7-reverse-leg-lift-into-a-wall-handstand", rx: "3 × 5" },
+        { s: 0, name: "Reverse leg lift into a wall handstand", clip: "m7-reverse-leg-lift-into-a-wall-handstand", rx: "3 sets, build to 5 clean reps" },
         { s: 0, name: "Pike rock into a wall handstand", clip: "m7-pike-rock-into-a-wall-handstand", rx: "3 × 5" },
-        { s: 0, name: "Slow pike press by the wall", clip: "m7-slow-pike-press-by-the-wall", rx: "3 × 5, without touching the wall" },
+        { s: 0, name: "Slow pike press by the wall", clip: "m7-slow-pike-press-by-the-wall", rx: "3 sets, build to 5 without touching the wall" },
         { s: 0, name: "Pike press", clip: "m7-pike-press", rx: "3 sets, build to 5" },
       ] },
     ],
@@ -147,11 +149,11 @@ const MODULES = {
         { s: 0, name: "Advanced tuck front lever hold", clip: "m8-advanced-tuck-front-lever-hold", rx: "3 × 15s" },
       ] },
       { title: "One Leg and Straddle", weeks: 3, items: [
-        { s: 0, name: "Single-leg lever raises", clip: "m8-single-leg-lever-raises", rx: "3 × 10 per leg" },
-        { s: 0, name: "Single-leg lever negatives", clip: "m8-single-leg-lever-negatives", rx: "3 × 10 per leg" },
+        { s: 0, name: "Single-leg lever raises", clip: "m8-single-leg-lever-raises", rx: "3 × 10 per leg. Band for the reps you can't do on your own." },
+        { s: 0, name: "Single-leg lever negatives", clip: "m8-single-leg-lever-negatives", rx: "3 × 10 per leg. Band for the reps you can't do on your own." },
         { s: 0, name: "Single-leg lever hold", clip: "m8-single-leg-lever-hold", rx: "3 × 15s per leg" },
-        { s: 0, name: "Straddle lever raises", clip: "m8-straddle-lever-raises", rx: "3 × 10" },
-        { s: 0, name: "Straddle lever negatives", clip: "m8-straddle-lever-negatives", rx: "3 × 10" },
+        { s: 0, name: "Straddle lever raises", clip: "m8-straddle-lever-raises", rx: "3 sets, as many clean reps as you can, once your single-leg work needs no band. Build to 10." },
+        { s: 0, name: "Straddle lever negatives", clip: "m8-straddle-lever-negatives", rx: "3 sets, build to 10 clean reps" },
         { s: 0, name: "Straddle lever hold", clip: "m8-straddle-lever-hold", rx: "3 × 15s" },
       ] },
       // Joshua sets no time for the full lever: you keep building hold time

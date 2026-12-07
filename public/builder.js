@@ -174,20 +174,36 @@ function types(start, days, li) {
   const mod = MODULES[start];
   // "strength work from lesson 1" (muscle-up) is spelled out as the actual exercises
   const base = mod.lessons[li].items.flatMap((it) => (/^Strength work from lesson 1/.test(it.name) ? mod.lessons[0].items : [it]));
-  // short skill lessons are topped up to six: pull-ups and dips (the muscle-up already has them), then core and legs
-  const six = (head, fill) => [...head, ...fill.filter((x) => !head.includes(x))].slice(0, 6);
-  const pulls = start === 5 ? [] : [PULLUPS, SDIPS];
-  // two days a week: both days are skill days, so each keeps a core and a legs move and the lesson is split across them
-  const skill = days === 2
-    ? [six([...base.slice(0, 4), CORE[3], LEGS[2]], pulls), six([...base.slice(-4), CORE[3], LEGS[3]], pulls)]
+  // a skill day is the lesson's own exercises only: Joshua never pads a skill day with extra pull-ups, dips, core or legs
+  // (the old top-up to six made the hardest days the longest). Two days a week: both are skill days, so each keeps
+  // one core and one legs move and the lesson is split across them.
+  const skill = days === 2 ? [[...base.slice(0, 4), CORE[3], LEGS[2]], [...base.slice(-4), CORE[3], LEGS[3]]]
     : base.length > 6 ? [base.slice(0, 6), base.slice(-6)]   // a long lesson: the two skill days split it
-    : [six(base, [...pulls, CORE[3], LEGS[2], LEGS[3]])];
+    : [base];
   return {
     skill: [mod.title.replace(/^The /, ""), "Skill", skill],
     upper: ["Push + Pull", "Push Pull", [[PULLUPS, PDIPS, SDIPS, PUSH[3], PULL[2], PULL[3]]]],
     lower,
   };
 }
+// ---- volume by level (Ben, 2026-12-06: a brand-new member got 6 exercises at 3 × 15, far too much) ----
+// Joshua's numbers are the goal, not the first-day dose ("work up to 15", "if you can't get 10 reps, that's fine").
+// Tier 0 = beginner, 1 = some experience, 2 = trained: the lower of what they said and where the plan placed them.
+const tierOf = (level, start) => Math.min({ new: 0, some: 1, trained: 2 }[level] ?? 2, start === 2 ? 0 : start === 3 ? 1 : 2);
+const KEEP = [[0, 1, 3, 4], [0, 1, 2, 3, 4]];  // exercises a workout: beginners 4 (2 + 2), some experience 5, trained all 6
+const START = [[2, 0.5], [3, 0.67]];           // beginners start at 2 sets of half the reps, some experience 3 sets of two-thirds
+// "3 × 15 with a band. Lighter band each week." -> beginner: "2 × 8 with a band. Lighter band each week. Build to 3 × 15."
+function dose(rx, tier) {
+  const m = tier < 2 && rx.match(/^3 × (\d+)(s?)( per (?:leg|side))?(.*)$/);
+  if (!m) return rx;
+  const [sets, f] = START[tier], step = m[2] ? 5 : 1, goal = `3 × ${m[1]}${m[2]}${m[3] || ""}`;
+  const n = Math.max(m[2] ? 10 : 3, Math.round((m[1] * f) / step) * step);
+  let rest = m[4].trim();
+  if (rest && !/^[.,]/.test(rest)) rest = " " + rest;
+  if (!/\.$/.test(rest)) rest += ".";
+  return `${sets} × ${n}${m[2]}${m[3] || ""}${rest} Build to ${goal}.`;
+}
+
 // each training day: which type, and which time this week that type comes up (picks the version)
 function week(start, n) {
   const train = DEFAULT_DAYS[n], order = start <= 3 ? train.map((_, i) => (i % 2 ? "lower" : "upper")) : SKILL_WEEK[n];
@@ -196,7 +212,10 @@ function week(start, n) {
     return { d, key: i < 0 ? "rest" : order[i], v: i < 0 ? 0 : order.slice(0, i).filter((k) => k === order[i]).length };
   });
 }
-const workout = (t, p) => { const vs = t[p.key][2]; return vs[p.v % vs.length]; };
+const workout = (t, p, tier = 2) => {
+  const vs = t[p.key][2], w = vs[p.v % vs.length];
+  return tier > 1 || p.key === "skill" ? w : KEEP[tier].map((i) => w[i]).filter(Boolean);
+};
 
 // ---- ticking off exercises: kept for the current week (Monday to Sunday), then it starts fresh ----
 const DONE = "h2b-done";
@@ -221,17 +240,20 @@ let plan = null;  // what's on screen: phase, week, lesson tab, picked day
 function build() {
   save();
   const { start, v, tested } = place(A);
-  const mod = MODULES[start], days = A.days || 3, wk = week(start, days);
+  const mod = MODULES[start], asked = A.days || 3, tier = tierOf(A.level, start);
+  // Foundations and Building Strength: never more days than Joshua sets (4 and 3), the rest are recovery
+  const days = start <= 3 && mod.freq ? Math.min(asked, mod.freq) : asked, wk = week(start, days);
   // open on today, or the next training day
   const today = new Date().getDay(), day = [0, 1, 2, 3, 4, 5, 6].map((k) => (today + k) % 7).find((d) => wk.find((p) => p.d === d).key !== "rest");
-  plan = { start, mod, days, ctx: { v, w: A.weight, level: A.level }, tested, wk, li: 0, day };
+  plan = { start, mod, days, tier, ctx: { v, w: A.weight, level: A.level }, tested, wk, li: 0, day };
 
   const next = start < 4 && A.goals?.length ? ` Then ${MODULES[Math.min(...A.goals)].title.replace(/^The /, "the ")}.` : "";
-  $("[data-summary]").textContent = `${mod.title}: ${days} workouts a week for about ${mod.weeks} weeks.${next} Tap a day to see its workout.`;
+  const capped = days < asked ? ` Joshua trains this part ${days} days a week, so your other days are for recovery.` : "";
+  $("[data-summary]").textContent = `${mod.title}: ${days} workouts a week for about ${mod.weeks} weeks.${capped}${next} Tap a day to see its workout.`;
   const lvl = LEVELS.find(([k]) => k === A.level)[1];
   // body weight only shows when something in this plan uses it (the muscle-up's lat pulldown)
   const usesWeight = mod.lessons.some((l) => l.items.some((it) => it.weight));
-  $("[data-built]").textContent = "Set to you: " + [lvl, usesWeight && A.weight && `${A.weight} lb`, tested ? "your quick tests" : "no quick tests yet"].filter(Boolean).join(" · ");
+  $("[data-built]").textContent = "Set to you: " + [lvl, ["beginner volume", "building volume", ""][tier], usesWeight && A.weight && `${A.weight} lb`, tested ? "your quick tests" : "no quick tests yet"].filter(Boolean).join(" · ");
 
   // modules with more than one lesson: one tab per stretch of weeks
   let w = 1;
@@ -258,8 +280,8 @@ function build() {
 
 // the day tiles, then the picked day's workout: every exercise with Joshua's clip
 function render() {
-  const { ctx, tested, wk, mod } = plan, t = types(plan.start, plan.days, plan.li);
-  const count = (p) => workout(t, p).length + 1;  // + the warm-up
+  const { ctx, tested, wk, mod, tier } = plan, t = types(plan.start, plan.days, plan.li);
+  const count = (p) => workout(t, p, tier).length + 1;  // + the warm-up
   $("[data-days]").replaceChildren(...wk.map((p) => {
     const li = el("li"), finished = p.key !== "rest" && (done[p.d] || []).length >= count(p);
     const b = el("button", (p.key === "rest" ? "off" : "train") + (finished ? " finished" : ""));
@@ -274,17 +296,21 @@ function render() {
   [...$("[data-phases]").children].forEach((b, i) => b.setAttribute("aria-pressed", i === plan.li));
 
   const p = wk.find((x) => x.d === plan.day), box = el("div", "session"), head = el("header");
+  const h = (text) => { const e = el("h4", "", text); e.setAttribute("role", "heading"); e.setAttribute("aria-level", "2"); return e; };  // screen readers: level 2 under "Your week" (looks the same)
   if (p.key === "rest") {
-    head.append(el("h4", "", "Rest day"), el("span", "on", DAY_FULL[p.d]));
+    head.append(h("Rest day"), el("span", "on", DAY_FULL[p.d]));
     box.append(head, el("p", "restday", ["Recover today. Foam roll and stretch if you're sore.", mod.extra && `${mod.extra}.`].filter(Boolean).join(" ")));
     $("[data-sessions]").replaceChildren(box);
     return;
   }
   // "Set to you" = their answers changed this line from what an experienced, untested person would get
-  const items = [WARM, ...workout(t, p)].map((it) => typeof it.rx !== "function" ? it
-    : { ...it, rx: it.rx(ctx), yours: it.rx(ctx) !== it.rx({ v: {}, level: "trained" }) });
+  const items = [WARM, ...workout(t, p, tier)].map((it) => {
+    const plain = typeof it.rx === "function" ? it.rx({ v: {}, level: "trained" }) : it.rx;
+    const rx = dose(typeof it.rx === "function" ? it.rx(ctx) : it.rx, tier);
+    return { ...it, rx, yours: rx !== plain };
+  });
   const ticked = new Set(done[p.d] || []);
-  head.append(el("h4", "", t[p.key][0]), el("span", "on", `${DAY_FULL[p.d]} · warm-up + ${items.length - 1} exercises${ticked.size ? ` · ${ticked.size} of ${items.length} done` : ""}`));
+  head.append(h(t[p.key][0]), el("span", "on", `${DAY_FULL[p.d]} · warm-up + ${items.length - 1} exercises${ticked.size ? ` · ${ticked.size} of ${items.length} done` : ""}`));
   const ol = el("ol");
   ol.append(...items.map((it, k) => {
     const li = el("li", "ex" + (it.yours ? " yours" : "") + (ticked.has(k) ? " done" : "")), txt = el("span");
@@ -305,7 +331,10 @@ function render() {
     }
     return li;
   }));
-  box.append(head, el("p", "tip", "Tap the number when you finish an exercise."), ol);
+  // Joshua (Dips lesson): every set should feel like "you could do one or two reps more"
+  const tip = tier < 2 ? "Stop every set with 1 or 2 reps left in you. Add a rep or two each week. Tap the number when you finish an exercise."
+    : "Tap the number when you finish an exercise.";
+  box.append(head, el("p", "tip", tip), ol);
   const b = el("button", "cta watch", "▶  Watch the workout");
   b.type = "button";
   b.addEventListener("click", () => play(items, items.findIndex((it) => it.clip)));
