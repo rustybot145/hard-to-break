@@ -231,3 +231,7 @@ dd { margin-top: 3px; max-width: 58ch; }
 .x { position: absolute; right: 8px; top: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); font-size: 28px; cursor: pointer; }
 .pitch h2 em { display: block; font-style: normal; color: var(--yellow); font-size: 1.3em; rotate: -2deg; transform-origin: left; margin-top: .15em; }
 button.cta { border: 0; cursor: pointer; }
+.pitch button.vsl { width: 100%; color: var(--ink); cursor: pointer; font: inherit; }
+.pitch .sim { margin-top: 10px; text-align: center; color: var(--mute); font-size: .85rem; }
+.pitch .buy[hidden] { display: none; }
+.pitch .buy { animation: rise .45s var(--ease); }

@@ -155,18 +155,21 @@ function finish(s) {
       <button class="cta blue" type="button" data-more>Get more info</button>
       <p class="micro">See how to get to step ${Math.min(k + 1, n)} and every step after it</p>
 
-      <dialog class="pitch" aria-labelledby="pitch-h">
+      <dialog class="pitch" aria-label="How to get to the next step">
         <button class="x" type="button" data-close aria-label="Close">&times;</button>
-        ${vsl("How to get to the next step", "Sales video · coming soon")}
-        <h2 id="pitch-h">Every step, every skill,<em>all in one place</em></h2>
-        <ul class="ticks">
-          <li>Every workout planned for you</li>
-          <li>My video for every move</li>
-          <li>Tells you when to move up</li>
-          <li>6 skills, not just ${nb(s.name.toLowerCase())}</li>
-        </ul>
-        <a class="cta blue" href="${CHECKOUT}" data-buy>Get Hard 2 Break<span>$68</span></a>
-        <p class="micro">One payment · No subscription</p>
+        <button class="vsl" type="button" data-vsl><span class="play" aria-hidden="true"></span><b>How to get to the next step</b><small>Sales video · coming soon</small></button>
+        <p class="sim">Preview: tap play to jump to the moment Josh says the call to action.</p>
+        <div class="buy" hidden>
+          <h2>Every step, every skill,<em>all in one place</em></h2>
+          <ul class="ticks">
+            <li>Every workout planned for you</li>
+            <li>My video for every move</li>
+            <li>Tells you when to move up</li>
+            <li>6 skills, not just ${nb(s.name.toLowerCase())}</li>
+          </ul>
+          <a class="cta blue" href="${CHECKOUT}" data-buy>Get Hard 2 Break<span>$68</span></a>
+          <p class="micro">One payment · No subscription</p>
+        </div>
       </dialog>
 
       <section class="soft">
@@ -193,8 +196,22 @@ app.addEventListener("click", (e) => {
   const d = app.querySelector("dialog.pitch");
   if (e.target.closest("[data-more]") && d) { d.showModal(); track("guide_more_info"); }
   if (e.target.closest("[data-close]") || e.target === d) d?.close(); // X, or a tap on the dark backdrop
+  if (e.target.closest("[data-vsl]")) reveal(d); // placeholder only: stands in for the video reaching its CTA
   if (e.target.closest("[data-buy]")) { const id = location.hash.slice(1).split("/")[0]; track("initiate_checkout", { value: 68, currency: "USD", variant_id: "plan_G1ImiXXj5pKK3" }); track("checkout_guide", { skill: id }); }
 });
+
+// The sales video popup shows only the video: no price, no list, no button. The offer appears under it once Josh says the
+// call to action (CTA_AT seconds in, or when the video ends), and it stays shown if they close and reopen.
+// When the real video is in: <video data-pitch src="media/pitch.mp4" ...> inside the dialog, and set CTA_AT.
+const CTA_AT = 0; // seconds into the sales video where Josh says "click below". 0 = at the end.
+function reveal(d) {
+  const buy = d?.querySelector(".buy"); if (!buy || !buy.hidden) return;
+  buy.hidden = false; d.querySelector(".sim")?.remove();
+  track("guide_pitch_cta");
+  buy.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+addEventListener("timeupdate", (e) => { const v = e.target; if (v.matches?.("[data-pitch]") && CTA_AT && v.currentTime >= CTA_AT) reveal(v.closest("dialog")); }, true);
+addEventListener("ended", (e) => { if (e.target.matches?.("[data-pitch]")) reveal(e.target.closest("dialog")); }, true);
 
 // Soft path: POST /api/lead (Resend contact + an email with their step and the PDF). Off the live site there is no
 // server function, so it only pretends, and says so in the console.
