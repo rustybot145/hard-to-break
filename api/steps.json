@@ -1,0 +1,144 @@
+{
+ "handstand": {
+  "name": "handstand",
+  "goal": "your first freestanding handstand",
+  "steps": [
+   [
+    "The pike walk",
+    "5–10 reps, 5-second hold"
+   ],
+   [
+    "Elevated pike leg raise",
+    "5–10 reps, 5-second hold"
+   ],
+   [
+    "Wall climbs",
+    "5–10 reps"
+   ],
+   [
+    "Handstand hold against the wall",
+    "15–30 seconds"
+   ],
+   [
+    "Heel taps",
+    "5–10 reps"
+   ],
+   [
+    "Single-leg kick-ups",
+    "5–10 reps each side"
+   ],
+   [
+    "Learn how to fall",
+    "5–10 falls to the side"
+   ],
+   [
+    "Kick up and bring the other leg up",
+    "5–10 good reps"
+   ],
+   [
+    "Kick up with both legs",
+    "5–10 reps"
+   ]
+  ]
+ },
+ "front-lever": {
+  "name": "front lever",
+  "goal": "your first front lever",
+  "steps": [
+   [
+    "Straight bar hang",
+    "1 minute"
+   ],
+   [
+    "Knee tucks to the chest",
+    "10 reps"
+   ],
+   [
+    "Leg raises to halfway",
+    "5–10 reps"
+   ],
+   [
+    "Tuck lever ups",
+    "5–10 reps"
+   ],
+   [
+    "Toes-to-bar leg raise",
+    "5–10 reps"
+   ],
+   [
+    "Single-leg lever raise",
+    "5–10 reps"
+   ],
+   [
+    "Straddle ups",
+    "5–10 reps"
+   ],
+   [
+    "Front lever ups",
+    "5–10 reps"
+   ],
+   [
+    "Tuck lever hold",
+    "15–30 seconds"
+   ],
+   [
+    "Straddle lever hold",
+    "15–30 seconds"
+   ],
+   [
+    "Single-leg lever hold",
+    "15–30 seconds each side"
+   ],
+   [
+    "Band-assisted front lever hold",
+    "15–30 seconds"
+   ],
+   [
+    "Lighter band hold",
+    "15–30 seconds"
+   ],
+   [
+    "Lightest band hold",
+    "15–30 seconds"
+   ]
+  ]
+ },
+ "muscle-up": {
+  "name": "muscle-up",
+  "goal": "your first muscle-up",
+  "steps": [
+   [
+    "The rock",
+    "10 rocks"
+   ],
+   [
+    "L-position chest-to-bar pulls",
+    "5–10 reps"
+   ],
+   [
+    "Deep bar dips",
+    "5–10 reps"
+   ],
+   [
+    "Cable pull and press",
+    "5–10 reps, good amount of weight"
+   ],
+   [
+    "Rock to chest-to-bar",
+    "5–10 reps"
+   ],
+   [
+    "Negative reps",
+    "5–10 controlled reps"
+   ],
+   [
+    "Negatives into a pull-up",
+    "5–10 good reps"
+   ],
+   [
+    "Put it all together",
+    "1 your very first muscle-up"
+   ]
+  ]
+ }
+}

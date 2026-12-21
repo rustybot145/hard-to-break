@@ -79,7 +79,7 @@ function intro(s) {
         <div><dt>You need</dt><dd>${s.need}</dd></div>
       </dl>
       <p class="rule">Hit the goal on each step before you move on. That way you don't injure yourself.</p>
-      <p class="howto">On every step, tell me if you can hit the goal yet. At the end I'll show you the exact step you're on and what your next workout should look like.</p>
+      <p class="howto">On each step, tap Yes or Not yet. At the end I'll show you your workout.</p>
       <a class="reel" href="${s.reel}" target="_blank" rel="noopener">Watch the original tutorial</a>
     </div>
     ${bar(s, 0)}`;
@@ -105,12 +105,12 @@ function step(s, i) {
 function check(s, i) {
   const v = answers(s)[i];
   return `<div class="check" data-check="${i}">
-      <p id="q${i}">Can you hit this goal yet?</p>
+      <p id="q${i}">Can you do this yet?</p>
       <div role="group" aria-labelledby="q${i}">
         <button type="button" data-can="1" aria-pressed="${v === true}">Yes, got it</button>
         <button type="button" data-can="0" aria-pressed="${v === false}">Not yet</button>
       </div>
-      <p class="mine" ${v === false ? "" : "hidden"}>This is your step. <a href="#${s.id}/${s.steps.length + 1}">See my next workout &rarr;</a></p>
+      <p class="mine" ${v === false ? "" : "hidden"}>This is your step. <a href="#${s.id}/${s.steps.length + 1}">See my workout &rarr;</a></p>
     </div>`;
 }
 app.addEventListener("click", (e) => {
@@ -124,100 +124,72 @@ app.addEventListener("click", (e) => {
   if (yes) setTimeout(() => { location.hash = `${s.id}/${i + 1}`; }, 260);
 });
 
-// The result. Order matters (Dan Henry's ramp): their step → the gap → small truths they already agree with →
-// a look at the next workout the program plans → who they get to be → the offer for THIS skill → a soft path.
+// The result, kept simple enough for a kid to follow: 1) your workout (the win), 2) why people get stuck and why it
+// gets worse (the problem), 3) the one thing this guide can't do (the gap), 4) the $68 that does it, 5) get it by email.
+// The price shows only after the workout and the problem. The email path follows up for 2 days (api/lead.js).
 function finish(s) {
   const n = s.steps.length, c = current(s), past = c.i > n;
-  const t = s.steps[Math.min(c.i, n) - 1], next = s.steps[c.i]; // next is undefined on the last step
-  const left = n - c.i;
-  const goal = `${t.dose} ${t.unit}`;
+  const k = Math.min(c.i, n), t = s.steps[k - 1];
+  const goalName = s.title.replace(/^Your /, "your ");
   const hurt = { handstand: "wrists", "front-lever": "shoulders", "muscle-up": "elbows" }[s.id];
   track("view_guide_result", { skill: s.id, step: c.i });
   app.className = "screen";
-  app.innerHTML = `${figure(past ? s.cover : t.clip)}
+  app.innerHTML = `${figure(t.clip)}
     <div class="sheet">
       ${rail(s, past ? n + 1 : c.i)}
-      <p class="where">${c.any ? "Your result" : "Your guide is ready"}</p>
-      <h1>${past ? "You've got every step" : c.sure ? `You're on step ${c.i}` : `Start at step ${c.i}`}</h1>
-      ${past ? `<p class="lede">${nb(s.finish)}</p>` : `
-      <div class="you">
-        <b>${nb(t.name)}</b>
-        <span>Your goal before you move up: <strong>${goal}</strong></span>
-        <small>${left > 0 ? `${left} more step${left > 1 ? "s" : ""} after this one to ${nb(s.title.replace(/^Your /, "your "))}.` : `This is the last step. ${nb(s.title.replace(/^Your /, "Your "))} is next.`}</small>
-      </div>
-      ${c.any ? "" : `<p class="small">You didn't mark any steps, so start at the beginning. <a href="#${s.id}/1">Go back and check each one</a> to find your real step.</p>`}`}
+      <p class="where">${past ? "You can do every step" : c.sure ? `You're on step ${k}` : `Start at step ${k}`}</p>
+      <h1>Your workout</h1>
+      <dl class="work">
+        <div><dt>Do</dt><dd>${nb(t.name)}</dd></div>
+        <div><dt>How much</dt><dd>3 sets of ${t.dose} ${t.unit}</dd></div>
+        <div><dt>How often</dt><dd>2 days a week</dd></div>
+      </dl>
+      <p class="then">${past ? "Keep building your time." : k < n ? `When you can do it, move to step ${k + 1}.` : `When you can do it, that's ${nb(goalName)}.`}</p>
 
-      <section class="ramp" aria-labelledby="ramp-h">
-        <h2 id="ramp-h">The part<em>nobody tells you</em></h2>
-        <ul>
-          <li>You know the steps now. That's the easy part.</li>
-          <li>The hard part is Monday. Which drills, how many sets, which days, and when you're actually ready to move up.</li>
-          <li>Most people guess. They spam attempts, skip steps, stall for months, and end up with sore ${hurt}.</li>
-          <li>What works is boring: the same planned sessions, and you move up only when you hit the goal.</li>
-          <li class="big">That's exactly what I built Hard 2 Break to do for you.</li>
-        </ul>
-      </section>
-
-      ${past ? "" : `
-      <section class="session" aria-labelledby="ses-h">
-        <p class="where">Example from the program</p>
-        <h2 id="ses-h">Your next workout, planned</h2>
-        <ol class="plan">
-          <li class="lock"><span>Warm-up</span><b>My daily stretch routine</b><small>Inside the program</small></li>
-          <li class="open"><span>Main</span><b>${nb(t.name)}</b><small>3 sets &times; ${goal}</small></li>
-          ${next ? `<li class="lock"><span>Next up</span><b>${nb(next.name)}</b><small>Unlocks when you hit ${goal}</small></li>` : ""}
-          <li class="lock"><span>Strength</span><b>Your ${s.name.toLowerCase()} strength work</b><small>Sets picked from your answers in the Workout Builder</small></li>
-        </ol>
-        <p class="small">${s.how} The Workout Builder puts these on your calendar and moves you up as you hit each goal.</p>
-      </section>`}
-
-      <section class="who">
-        <p>Picture walking into the gym knowing exactly what today is, and walking out one step closer to ${nb(s.title.replace(/^Your /, "your "))}. No guessing. No random tutorials. Just the next step.</p>
+      <section class="ramp">
+        <h2>Why most people get stuck</h2>
+        <p>The steps are easy to find. Knowing what to do each day is not.</p>
+        <p>So people guess. Too much, too little, the wrong move. One week turns into three months. Still no ${nb(s.name.toLowerCase())}, and now their ${hurt} hurt.</p>
+        <p>This guide gave you your first move. It can't plan the rest. As you get stronger, your sets, your rest days and your next move all change. That's the part you can't guess.</p>
+        <p class="big">Every week you guess is a week you don't get back.</p>
       </section>
 
       <div class="offer" id="offer">
-        <h2>Get your<em>${nb(s.name.toLowerCase())} plan</em></h2>
-        <p>Hard 2 Break plans every workout from the step you're on, with my demo for every exercise. When you hit a goal, it moves you up.</p>
-        <ul class="ledger blue">
-          <li><i aria-hidden="true"></i><div><b>Your ${nb(s.name.toLowerCase())} path</b><small>${past ? "Every step, plus how to build your hold" : `Picks up at step ${c.i}, ${nb(t.name.toLowerCase())}`}</small></div></li>
-          <li><i aria-hidden="true"></i><div><b>Workout Builder</b><small>Your week planned out and on your calendar</small></div></li>
-          <li><i aria-hidden="true"></i><div><b>5 more skills</b><small>${["handstand", "front lever", "muscle&#8209;up", "planche", "dragon flag", "pike press"].filter((x) => x !== s.name.toLowerCase().replace("-", "&#8209;")).slice(0, 5).join(", ")}</small></div></li>
-          <li><i aria-hidden="true"></i><div><b>Foundations, recovery, gear list and the members' community</b></div></li>
-          <li><i aria-hidden="true"></i><div><b>Stretch routines</b><small>Free with this guide: daily and rest-day</small></div><em>Bonus</em></li>
+        <h2>Get all the way to<em>${nb(goalName.replace(/^your /, "your "))}</em></h2>
+        <p>Hard 2 Break plans every workout for you${past ? "" : `, from step ${k} to the end`}.</p>
+        <ul class="ticks">
+          <li>Every workout planned for you</li>
+          <li>My video for every move</li>
+          <li>Tells you when to move up</li>
+          <li>6 skills, not just ${nb(s.name.toLowerCase())}</li>
+          <li>Free stretch routines</li>
         </ul>
-        <a class="cta blue" href="${CHECKOUT}" data-buy>Get my plan<span>$68</span></a>
+        <a class="cta blue" href="${CHECKOUT}" data-buy>Get Hard 2 Break<span>$68</span></a>
         <p class="micro">One payment · No subscription</p>
-        <p class="now">Best time to start is before your next session, so you never train off a guess again.</p>
-        <a class="more" href="/stretch">See everything inside first</a>
+        <a class="more" href="/stretch">See what's inside</a>
       </div>
 
-      <section class="soft" aria-labelledby="soft-h">
-        <h2 id="soft-h">Not ready yet?</h2>
-        <p>Take your step with you. I'll email you ${past ? "the guide" : `step ${c.i}`} and the PDF so it's on your phone at the gym.</p>
+      <section class="soft">
+        <p class="big">Not ready? Get your workout by email.</p>
         <form class="lead" novalidate>
           <label class="sr" for="lead-email">Email</label>
           <input id="lead-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
           <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Email it to me</button>
+          <button type="submit">Send it</button>
         </form>
         <p class="lead-msg" role="status" hidden></p>
-        <a class="pdf" href="pdf/hard-2-break-${s.id}.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
-          <span><b>Or just get the PDF</b><small>Every step on one page. Take it to the gym.</small></span>
-        </a>
+        <a class="pdfl" href="pdf/hard-2-break-${s.id}.pdf" target="_blank" rel="noopener">Or download all the steps (PDF)</a>
       </section>
 
-      <p class="review">Did this guide help you? <a href="${REVIEW}" target="_blank" rel="noopener">Leave me a quick review</a>. It helps more people find it.</p>
       <a class="reel" href="#">Try another skill</a>
     </div>
-    <nav class="bar"><a class="back" href="#${s.id}/${n}">Back</a><button class="next" type="button" data-jump>Get my plan · $68</button></nav>`;
+    <nav class="bar"><a class="back" href="#${s.id}/${n}">Back</a></nav>`;
   preparePdf(s);
   const form = app.querySelector(".lead");
-  form.addEventListener("submit", (e) => sendLead(e, form, s, past ? 0 : c.i));
+  form.addEventListener("submit", (e) => sendLead(e, form, s, past ? n : k));
 }
 
 app.addEventListener("click", (e) => {
-  if (e.target.closest("[data-jump]")) { document.getElementById("offer")?.scrollIntoView({ behavior: "smooth", block: "start" }); track("guide_jump_offer"); }
   if (e.target.closest("[data-buy]")) { const id = location.hash.slice(1).split("/")[0]; track("initiate_checkout", { value: 68, currency: "USD", variant_id: "plan_QEyMeXVQDgVlu" }); track("checkout_guide", { skill: id }); }
 });
 
@@ -237,7 +209,7 @@ async function sendLead(e, form, s, step) {
     }
     track("lead_guide", { skill: s.id, step });
     form.hidden = true;
-    say("Sent. Check your inbox before your next workout.");
+    say("Sent! Check your email.");
   } catch {
     btn.disabled = false;
     say("Couldn't send it right now. Grab the PDF below instead.", true);
@@ -254,7 +226,7 @@ function preparePdf(s) {
   fetch(`pdf/${name}`).then((r) => (r.ok ? r.blob() : null)).then((b) => { if (b) pdfCopy = { name, b }; }).catch(() => {});
 }
 app.addEventListener("click", (e) => {
-  const link = e.target.closest(".pdf");
+  const link = e.target.closest(".pdf, .pdfl");
   if (!link || !pdfCopy || !link.href.endsWith(pdfCopy.name)) return;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(pdfCopy.b);

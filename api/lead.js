@@ -1,11 +1,17 @@
-// POST /api/lead {email, skill, step}: the free guide's "Email it to me". Saves the email as a Resend contact, then sends
-// one plain-text email from Josh with their step, a link back to it and the PDF. Follow-ups go out from Resend broadcasts.
+// POST /api/lead {email, skill, step}: the free guide's "Get your workout by email".
+// Saves the email as a Resend contact and sends 3 plain-text emails from Josh:
+//   now:      your workout (the win) + a short pivot to the $68
+//   +1 day:   did you try it? where people get stuck, the gap, the $68
+//   +2 days:  every week you guess, last nudge
+// LIMIT: Resend can't see Whop sales, so someone who buys in between still gets emails 2 and 3 (each says "already joined? ignore this").
+// Fix later with a Whop payment webhook that cancels their scheduled emails.
 // Env (Vercel): RESEND_API_KEY, RESEND_FROM (e.g. Trainer Josh <josh@hardtobreakprogram.com>), optional RESEND_SEGMENT_ID.
-// Only the site may call it. A filled-in "company" field is a bot, so it gets a fake success.
+const STEPS = require("./steps.json"); // made from public/guide-data.js: { id: { name, goal, steps: [[name, dose]] } }
 const ALLOWED = ["https://www.hardtobreakprogram.com", "https://hardtobreakprogram.com"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SITE = "https://www.hardtobreakprogram.com";
-const SKILLS = { handstand: ["handstand", 9], "front-lever": ["front lever", 14], "muscle-up": ["muscle-up", 8] }; // name, steps (guide-data.js)
+const BUY = `${SITE}/stretch`;
+const DAY = 864e5;
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
@@ -14,9 +20,9 @@ module.exports = async (req, res) => {
   if (body.company) return res.status(200).json({ ok: true }); // honeypot
   const email = String(body.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) return res.status(400).json({ error: "Invalid email" });
-  const skill = SKILLS[body.skill];
-  if (!skill) return res.status(400).json({ error: "Invalid skill" });
-  const step = Number.isInteger(body.step) && body.step >= 0 && body.step <= skill[1] ? body.step : 0;
+  const id = String(body.skill || ""), sk = STEPS[id];
+  if (!sk) return res.status(400).json({ error: "Invalid skill" });
+  const step = Number.isInteger(body.step) && body.step >= 1 && body.step <= sk.steps.length ? body.step : 1;
 
   const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM;
   if (!key || !from) return res.status(503).json({ error: "Not configured" });
@@ -30,33 +36,49 @@ module.exports = async (req, res) => {
     const c = await api("/contacts", contact);
     if (!c.ok && c.status !== 409) { console.error("resend contact", c.status, (await c.text()).slice(0, 300)); return res.status(502).json({ error: "Could not save" }); }
 
-    const [name] = skill, id = body.skill;
-    const text = [
-      "Hey, it's Josh.",
-      "",
-      step ? `You're on step ${step} of the ${name} guide. Here it is again, with the goal you need to hit before you move up:` : `Here's your ${name} guide:`,
-      `${SITE}/guide#${id}/${step || 1}`,
-      "",
-      "Every step on one page, for the gym:",
-      `${SITE}/pdf/hard-2-break-${id}.pdf`,
-      "",
-      "Train it 2 times a week, 3 if you're not too sore. Only move up when you hit the goal.",
-      "",
-      "If you want every workout planned out from this step, that's what Hard 2 Break does:",
-      `${SITE}/stretch`,
-      "",
-      "Talk soon,",
-      "Josh",
-      "",
-      "P.S. Reply stop and I won't email you again.",
-    ].join("\n");
-    const m = await api("/emails", { from, to: [email], subject: step ? `your ${name} step` : `your ${name} guide`, text });
-    if (!m.ok) console.error("resend email", m.status, (await m.text()).slice(0, 300)); // the contact is saved either way
+    const [move, dose] = sk.steps[step - 1];
+    const now = Date.now();
+    for (const m of emails(sk, id, step, move, dose)) {
+      const r = await api("/emails", { from, to: [email], subject: m.subject, text: m.text.join("\n"), ...(m.at ? { scheduled_at: new Date(now + m.at).toISOString() } : {}) });
+      if (!r.ok) console.error("resend email", m.subject, r.status, (await r.text()).slice(0, 300)); // the contact is saved either way
+    }
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error("resend", e.message);
     return res.status(502).json({ error: "Could not save" });
   }
 };
+
+function emails(sk, id, step, move, dose) {
+  const bye = ["", "P.S. Reply stop and I won't email you again."];
+  return [
+    { subject: `your ${sk.name} workout`, text: [
+      "Hey, it's Josh.", "",
+      "Your workout:",
+      `Do: ${move}`,
+      `How much: 3 sets of ${dose}`,
+      "How often: 2 days a week", "",
+      `Watch it again: ${SITE}/guide#${id}/${step}`,
+      `All the steps on one page: ${SITE}/pdf/hard-2-break-${id}.pdf`, "",
+      "When you can do it, move to the next step.", "",
+      `Want every workout planned for you, all the way to ${sk.goal}? That's Hard 2 Break: ${BUY}`, "",
+      "Talk soon,", "Josh", ...bye] },
+    { at: DAY, subject: "did you try it?", text: [
+      "Hey, it's Josh.", "",
+      `Did you try your ${move.toLowerCase()} yet?`, "",
+      "Here's where most people get stuck. They do one step, then don't know what's next. So they guess. One week turns into three months and nothing changes.", "",
+      "Hard 2 Break fixes that. It plans every workout for you and tells you when to move up. 6 skills, my video for every move, $68 one time.", "",
+      BUY, "",
+      "Already joined? Ignore this one.", "",
+      "Josh", ...bye] },
+    { at: 2 * DAY, subject: "every week you guess", text: [
+      "Hey, it's Josh.", "",
+      "Quick one. Every week you guess your workout is a week you don't get back.", "",
+      `The guide gave you your first move. Hard 2 Break takes you the rest of the way to ${sk.goal}, one planned workout at a time.`, "",
+      BUY, "",
+      "That's my last email about it. Already joined? Ignore this one.", "",
+      "Josh", ...bye] },
+  ];
+}
 
 function safeJson(s) { try { return JSON.parse(s); } catch { return {}; } }
