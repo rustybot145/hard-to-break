@@ -37,6 +37,10 @@ const video = (c, cls = "") => tiktok
   : `<video class="${cls}" src="${c}.mp4" poster="${c}.jpg" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>`;
 const figure = (c) => `<figure class="fig"><img class="blur" src="${c}.jpg" alt="">${video(c)}</figure>`;
 
+// Video placeholder: Ben is filming these. Swap the box for a <video> when the files exist.
+const vsl = (title, note) => `<div class="vsl" role="img" aria-label="${title} (video coming soon)">
+    <span class="play" aria-hidden="true"></span><b>${title}</b><small>${note}</small></div>`;
+
 // a skill card always opens that skill's first page (no resuming mid-skill)
 function home() {
   app.className = "home";
@@ -44,7 +48,8 @@ function home() {
     <img class="logo" src="media/logo.png" alt="Hard 2 Break" width="150" height="150">
     <p class="eyebrow">100% free guide · Joshua Heald</p>
     <h1>Pick your<em>first skill</em></h1>
-    <p class="sub">Every step from my three most&#8209;watched tutorials. Find the step you're on, how much to do, and when you're ready to move up.</p>
+    <p class="sub">Go step by step. When you hit a step you can't do, tap Stop. I'll give you the workout to get past it.</p>
+    ${vsl("How this guide works", "30 seconds · watch first")}
     <ul class="skills">${SKILLS.map((s) => `<li><a href="#${s.id}">
         <img src="${s.cover}.jpg" alt="" width="84" height="84">
         <span><b>${nb(s.name)}</b><small>${s.steps.length} steps</small></span>
@@ -79,7 +84,7 @@ function intro(s) {
         <div><dt>You need</dt><dd>${s.need}</dd></div>
       </dl>
       <p class="rule">Hit the goal on each step before you move on. That way you don't injure yourself.</p>
-      <p class="howto">On each step, tap Yes or Not yet. At the end I'll show you your workout.</p>
+      <p class="howto">Can you do the step? Tap Yes and go to the next one. Can't do it yet? Tap Stop, and you get your workout.</p>
       <a class="reel" href="${s.reel}" target="_blank" rel="noopener">Watch the original tutorial</a>
     </div>
     ${bar(s, 0)}`;
@@ -107,10 +112,10 @@ function check(s, i) {
   return `<div class="check" data-check="${i}">
       <p id="q${i}">Can you do this yet?</p>
       <div role="group" aria-labelledby="q${i}">
-        <button type="button" data-can="1" aria-pressed="${v === true}">Yes, got it</button>
-        <button type="button" data-can="0" aria-pressed="${v === false}">Not yet</button>
+        <button type="button" data-can="1" aria-pressed="${v === true}">Yes</button>
+        <button type="button" data-can="0" aria-pressed="${v === false}">Stop</button>
       </div>
-      <p class="mine" ${v === false ? "" : "hidden"}>This is your step. <a href="#${s.id}/${s.steps.length + 1}">See my workout &rarr;</a></p>
+      <p class="mine" hidden></p>
     </div>`;
 }
 app.addEventListener("click", (e) => {
@@ -121,7 +126,8 @@ app.addEventListener("click", (e) => {
   track(`guide_${yes ? "yes" : "notyet"}`, { skill: s.id, step: i });
   box.querySelectorAll("[data-can]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   box.querySelector(".mine").hidden = yes;
-  if (yes) setTimeout(() => { location.hash = `${s.id}/${i + 1}`; }, 260);
+  // Yes: next step. Stop: this is their breaking point, straight to the workout that gets them past it.
+  setTimeout(() => { location.hash = yes ? `${s.id}/${i + 1}` : `${s.id}/${s.steps.length + 1}`; }, 260);
 });
 
 // The result, kept simple enough for a kid to follow: 1) your workout (the win), 2) why people get stuck and why it
@@ -137,8 +143,8 @@ function finish(s) {
   app.innerHTML = `${figure(t.clip)}
     <div class="sheet">
       ${rail(s, past ? n + 1 : c.i)}
-      <p class="where">${past ? "You can do every step" : c.sure ? `You're on step ${k}` : `Start at step ${k}`}</p>
-      <h1>Your workout</h1>
+      <p class="where">${past ? "You can do every step" : c.sure ? `You stopped at step ${k}` : `Start at step ${k}`}</p>
+      <h1>${past ? "Your workout" : `Your workout to pass step ${k}`}</h1>
       <dl class="work">
         <div><dt>Do</dt><dd>${nb(t.name)}</dd></div>
         <div><dt>How much</dt><dd>3 sets of ${t.dose} ${t.unit}</dd></div>
@@ -146,17 +152,13 @@ function finish(s) {
       </dl>
       <p class="then">${past ? "Keep building your time." : k < n ? `When you can do it, move to step ${k + 1}.` : `When you can do it, that's ${nb(goalName)}.`}</p>
 
-      <section class="ramp">
-        <h2>Why most people get stuck</h2>
-        <p>The steps are easy to find. Knowing what to do each day is not.</p>
-        <p>So people guess. Too much, too little, the wrong move. One week turns into three months. Still no ${nb(s.name.toLowerCase())}, and now their ${hurt} hurt.</p>
-        <p>This guide gave you your first move. It can't plan the rest. As you get stronger, your sets, your rest days and your next move all change. That's the part you can't guess.</p>
-        <p class="big">Every week you guess is a week you don't get back.</p>
-      </section>
+      <button class="cta blue" type="button" data-more>Get more info</button>
+      <p class="micro">See how to get to step ${Math.min(k + 1, n)} and every step after it</p>
 
-      <div class="offer" id="offer">
-        <h2>Get all the way to<em>${nb(goalName.replace(/^your /, "your "))}</em></h2>
-        <p>Hard 2 Break plans every workout for you${past ? "" : `, from step ${k} to the end`}.</p>
+      <dialog class="pitch" aria-labelledby="pitch-h">
+        <button class="x" type="button" data-close aria-label="Close">&times;</button>
+        ${vsl("How to get to the next step", "Sales video · coming soon")}
+        <h2 id="pitch-h">Every step, every skill,<em>all in one place</em></h2>
         <ul class="ticks">
           <li>Every workout planned for you</li>
           <li>My video for every move</li>
@@ -166,11 +168,10 @@ function finish(s) {
         </ul>
         <a class="cta blue" href="${CHECKOUT}" data-buy>Get Hard 2 Break<span>$68</span></a>
         <p class="micro">One payment · No subscription</p>
-        <a class="more" href="/stretch">See what's inside</a>
-      </div>
+      </dialog>
 
       <section class="soft">
-        <p class="big">Not ready? Get your workout by email.</p>
+        <p class="big">Get this workout by email.</p>
         <form class="lead" novalidate>
           <label class="sr" for="lead-email">Email</label>
           <input id="lead-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
@@ -190,6 +191,9 @@ function finish(s) {
 }
 
 app.addEventListener("click", (e) => {
+  const d = app.querySelector("dialog.pitch");
+  if (e.target.closest("[data-more]") && d) { d.showModal(); track("guide_more_info"); }
+  if (e.target.closest("[data-close]") || e.target === d) d?.close(); // X, or a tap on the dark backdrop
   if (e.target.closest("[data-buy]")) { const id = location.hash.slice(1).split("/")[0]; track("initiate_checkout", { value: 68, currency: "USD", variant_id: "plan_QEyMeXVQDgVlu" }); track("checkout_guide", { skill: id }); }
 });
 

@@ -207,3 +207,27 @@ dd { margin-top: 3px; max-width: 58ch; }
 .lead-msg { margin-top: 10px; color: var(--yellow); font-weight: 600; }
 .lead-msg.bad { color: #ff8a7a; }
 .pdfl { display: inline-block; margin-top: 14px; color: var(--mute); text-underline-offset: 3px; }
+
+/* video placeholders (Ben is filming them) */
+.vsl { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; aspect-ratio: 16 / 9; margin-top: 16px;
+  border: 2px dashed rgba(245, 200, 66, .45); border-radius: 14px; background: var(--bg-2); text-align: center; padding: 12px; }
+.vsl .play { width: 54px; height: 54px; border-radius: 50%; background: var(--yellow); position: relative; }
+.vsl .play::after { content: ""; position: absolute; left: 21px; top: 16px; border: 11px solid transparent; border-left: 16px solid var(--bg); border-right: 0; }
+.vsl b { font: 400 1.1rem/1.1 var(--display); text-transform: uppercase; }
+.vsl small { color: var(--mute); font: 600 .8rem/1 var(--label); letter-spacing: .1em; text-transform: uppercase; }
+.home .vsl { margin: 14px 0 4px; }
+/* "Stop" is the breaking point: make it read as one */
+.check button[data-can="0"] { border-color: rgba(255, 138, 122, .5); color: #ff8a7a; }
+.check button[data-can="0"][aria-pressed="true"] { background: #ff8a7a; border-color: #ff8a7a; color: var(--bg); }
+.sheet > .cta { margin-top: 22px; }
+.sheet > .micro { margin-top: 10px; text-align: center; letter-spacing: .04em; }
+/* the "Get more info" popup: sales video, then the offer */
+.pitch { width: min(560px, calc(100vw - 24px)); max-height: calc(100svh - 24px); padding: 44px 18px 22px; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--bg); color: var(--ink); overflow-y: auto; }
+.pitch::backdrop { background: rgba(0, 0, 0, .75); }
+.pitch .vsl { margin-top: 0; aspect-ratio: 4 / 5; }
+.pitch h2 { margin-top: 20px; font: 400 1.35rem/1.05 var(--display); text-transform: uppercase; }
+.pitch .micro { margin-top: 10px; text-align: center; }
+.x { position: absolute; right: 8px; top: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); font-size: 28px; cursor: pointer; }
+.pitch h2 em { display: block; font-style: normal; color: var(--yellow); font-size: 1.3em; rotate: -2deg; transform-origin: left; margin-top: .15em; }
+button.cta { border: 0; cursor: pointer; }
