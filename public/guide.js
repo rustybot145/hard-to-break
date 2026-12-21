@@ -11,7 +11,7 @@ const topBar = document.querySelector("[data-top]");
 // the free product's Whop page, where members can leave a review (optional link on the finish screen, never a popup)
 const REVIEW = "https://whop.com/hard-2-break-program/hard-2-break/";
 const nb = (t) => t.replace(/-/g, "&#8209;");
-const CHECKOUT = "https://whop.com/checkout/plan_QEyMeXVQDgVlu"; // the free-guide plan: program + stretch routines, $68 (same as /stretch)
+const CHECKOUT = "https://whop.com/checkout/plan_G1ImiXXj5pKK3"; // the main $68 plan, same as the sales page. No free-guide bonus (Ben, Dec 20)
 
 // Live site only: the Whop pixel and its events (never on localhost, so testing doesn't land in Josh's numbers)
 const LIVE = /(^|\.)hardtobreakprogram\.com$/.test(location.hostname);
@@ -164,7 +164,6 @@ function finish(s) {
           <li>My video for every move</li>
           <li>Tells you when to move up</li>
           <li>6 skills, not just ${nb(s.name.toLowerCase())}</li>
-          <li>Free stretch routines</li>
         </ul>
         <a class="cta blue" href="${CHECKOUT}" data-buy>Get Hard 2 Break<span>$68</span></a>
         <p class="micro">One payment · No subscription</p>
@@ -194,7 +193,7 @@ app.addEventListener("click", (e) => {
   const d = app.querySelector("dialog.pitch");
   if (e.target.closest("[data-more]") && d) { d.showModal(); track("guide_more_info"); }
   if (e.target.closest("[data-close]") || e.target === d) d?.close(); // X, or a tap on the dark backdrop
-  if (e.target.closest("[data-buy]")) { const id = location.hash.slice(1).split("/")[0]; track("initiate_checkout", { value: 68, currency: "USD", variant_id: "plan_QEyMeXVQDgVlu" }); track("checkout_guide", { skill: id }); }
+  if (e.target.closest("[data-buy]")) { const id = location.hash.slice(1).split("/")[0]; track("initiate_checkout", { value: 68, currency: "USD", variant_id: "plan_G1ImiXXj5pKK3" }); track("checkout_guide", { skill: id }); }
 });
 
 // Soft path: POST /api/lead (Resend contact + an email with their step and the PDF). Off the live site there is no

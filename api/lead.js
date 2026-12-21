@@ -10,7 +10,7 @@ const STEPS = require("./steps.json"); // made from public/guide-data.js: { id: 
 const ALLOWED = ["https://www.hardtobreakprogram.com", "https://hardtobreakprogram.com"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SITE = "https://www.hardtobreakprogram.com";
-const BUY = `${SITE}/stretch`;
+const BUY = `${SITE}/`; // the main sales page (no free-guide bonus)
 const DAY = 864e5;
 
 module.exports = async (req, res) => {
