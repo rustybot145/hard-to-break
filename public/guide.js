@@ -48,7 +48,7 @@ function home() {
     <img class="logo" src="media/logo.png" alt="Hard 2 Break" width="150" height="150">
     <p class="eyebrow">100% free guide · Joshua Heald</p>
     <h1>Pick your<em>first skill</em></h1>
-    <p class="sub">Go step by step. When you hit a step you can't do, tap Stop. I'll give you the workout to get past it.</p>
+    <p class="sub">Go step by step. Can you do the step? Tap Yes. Can't do it yet? Tap No, and I'll give you the workout to get past it.</p>
     ${vsl("How this guide works", "30 seconds · watch first")}
     <ul class="skills">${SKILLS.map((s) => `<li><a href="#${s.id}">
         <img src="${s.cover}.jpg" alt="" width="84" height="84">
@@ -61,8 +61,8 @@ function home() {
 function bar(s, i) {
   const n = s.steps.length, last = n + 1;
   const back = i === 0 ? `<a class="back" href="#">All skills</a>` : `<a class="back" href="#${s.id}/${i - 1}">Back</a>`;
-  const next = i === 0 ? "Start" : i === n ? "Finish" : "Next";
-  return `<nav class="bar">${back}${i < last ? `<a class="next" href="#${s.id}/${i + 1}">${next}</a>` : ""}</nav>`;
+  // Only the intro has a button forward (Start). On a step, Yes or No is the only way on (Ben, Dec 20).
+  return `<nav class="bar">${back}${i === 0 ? `<a class="next" href="#${s.id}/1">Start</a>` : ""}</nav>`;
 }
 
 function rail(s, i) {
@@ -84,7 +84,7 @@ function intro(s) {
         <div><dt>You need</dt><dd>${s.need}</dd></div>
       </dl>
       <p class="rule">Hit the goal on each step before you move on. That way you don't injure yourself.</p>
-      <p class="howto">Can you do the step? Tap Yes and go to the next one. Can't do it yet? Tap Stop, and you get your workout.</p>
+      <p class="howto">Can you do it? Tap Yes for the next step. Not yet? Tap No, and you get your workout.</p>
       <a class="reel" href="${s.reel}" target="_blank" rel="noopener">Watch the original tutorial</a>
     </div>
     ${bar(s, 0)}`;
@@ -113,7 +113,7 @@ function check(s, i) {
       <p id="q${i}">Can you do this yet?</p>
       <div role="group" aria-labelledby="q${i}">
         <button type="button" data-can="1" aria-pressed="${v === true}">Yes</button>
-        <button type="button" data-can="0" aria-pressed="${v === false}">Stop</button>
+        <button type="button" data-can="0" aria-pressed="${v === false}">No</button>
       </div>
       <p class="mine" hidden></p>
     </div>`;
@@ -126,7 +126,7 @@ app.addEventListener("click", (e) => {
   track(`guide_${yes ? "yes" : "notyet"}`, { skill: s.id, step: i });
   box.querySelectorAll("[data-can]").forEach((x) => x.setAttribute("aria-pressed", x === b));
   box.querySelector(".mine").hidden = yes;
-  // Yes: next step. Stop: this is their breaking point, straight to the workout that gets them past it.
+  // Yes: next step. No: this is their breaking point, straight to the workout that gets them past it.
   setTimeout(() => { location.hash = yes ? `${s.id}/${i + 1}` : `${s.id}/${s.steps.length + 1}`; }, 260);
 });
 
