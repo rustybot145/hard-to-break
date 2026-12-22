@@ -128,6 +128,36 @@ button[disabled] { opacity: .55; cursor: default; }
   h1 em { rotate: 0deg; }
 }
 
+/* ---------- clear, even type (v6): one body size, one heading size, short lines ---------- */
+h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
+#result h2 { font-size: clamp(1.6rem, 6.4vw, 2rem); color: var(--y); }
+.question { font-size: clamp(1.25rem, 5vw, 1.45rem); }
+.part p, .lines p, .say, .steps-list li, .choice li, .ticks li, .work dd { font-size: 1.125rem; line-height: 1.45; }
+.part > span { font-size: .9rem; }
+#r-problem { display: grid; gap: 4px; }
+#r-problem p { font-weight: 600; }
+.part .big { font: 400 1.35rem/1.15 var(--display); text-transform: uppercase; color: var(--y); margin-bottom: 8px; }
+.work { gap: 12px; }
+.work div { grid-template-columns: 1fr; gap: 2px; }
+.work dt { font-size: .88rem; color: var(--y); }
+.steps-list li:first-child { font-weight: 600; }
+.steps-list li b { color: var(--ink); font-weight: 600; }
+.lines { gap: 14px; }
+.lines p { font-weight: 600; }
+.lines p:first-child { color: var(--y); }
+.choice { margin-top: 16px; padding: 16px 18px; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg-2); }
+.choice b { text-wrap: balance; display: block; font: 400 1.25rem/1.15 var(--display); text-transform: uppercase; margin-bottom: 8px; }
+.choice ul { list-style: none; display: grid; gap: 4px; }
+.choice li { position: relative; padding-left: 28px; }
+.choice.no b { color: var(--mute); } .choice.no li { color: var(--mute); }
+.choice.no li::before { content: "✕"; position: absolute; left: 2px; color: #ff8a7a; font-weight: 700; }
+.choice.yes { border-color: var(--y); background: rgba(245, 200, 66, .08); }
+.choice.yes b { color: var(--y); }
+.choice.yes li::before, .ticks li::before { content: "✓"; position: absolute; left: 2px; color: var(--y); font-weight: 700; }
+.ticks { list-style: none; display: grid; gap: 6px; margin-top: 18px; }
+.ticks li { position: relative; padding-left: 28px; font-weight: 600; }
+#built .small-line { margin-top: 10px; }
+
 /* ---------- phones ---------- */
 .plain { min-height: 44px; padding: 10px 16px; } /* Back / Skip: full-size tap targets */
 /* result: the button stays under the thumb while they read */
@@ -150,7 +180,9 @@ button[disabled] { opacity: .55; cursor: default; }
   .go, .cta { min-height: 52px; margin-top: 18px; }
   #intro h1 { font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
   h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); }
-  .lines { margin-top: 14px; gap: 6px; } .lines p { font-size: 1.05rem; }
+  .lines { margin-top: 14px; gap: 10px; } .lines p { font-size: 1.05rem; }
+  .choice { margin-top: 10px; padding: 10px 14px; } .choice b { font-size: 1.1rem; margin-bottom: 4px; } .choice ul { gap: 2px; } .choice li { font-size: 1rem; }
+  .ticks { margin-top: 12px; gap: 4px; } .ticks li { font-size: 1.05rem; }
   .pull { margin-top: 18px; font-size: 1.35rem; }
   .say { margin-top: 14px; font-size: 1.15rem; }
   .small-line { margin-top: 10px; font-size: 1rem; }

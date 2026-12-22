@@ -9,7 +9,7 @@
 <meta name="description" content="Take this quiz and figure out exactly why you're stuck and how to get past it. A free 60-second quiz from Trainer Josh.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stuck.css?v=5">
+<link rel="stylesheet" href="stuck.css?v=6">
 </head>
 <body>
 <main>
@@ -35,7 +35,7 @@
 <section id="save" class="screen center" hidden>
 <p class="eyebrow">Your result is ready</p>
 <h2>Where should I <em>send it?</em></h2>
-<p class="lede">I'll email it to you, with your workout.</p>
+<p class="lede">I'll email it to you, with your structure.</p>
 <form id="save-form" novalidate>
 <label class="sr" for="email">Email</label>
 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="go" autocapitalize="off" spellcheck="false" placeholder="Your email" required>
@@ -46,56 +46,68 @@
 <button class="plain" id="skip">Skip, just show me</button>
 </section>
 
-<!-- 2b. the result: why you're stuck + workout + 3 next steps -->
+<!-- 2b. the result: your problem -> why it keeps happening (no structure) -> the fix: a structure -> do this -->
 <section id="result" class="screen" hidden>
+<p class="eyebrow">Your problem</p>
 <h2 id="r-title"></h2>
-<div class="part lead"><span>Why you're stuck</span><p id="r-problem"></p></div>
-<div class="part"><span>Your workout</span>
+<div class="part" id="r-problem"></div>
+
+<div class="part lead"><span>Why it keeps happening</span>
+<p class="big" id="r-big">You don't have a structure.</p>
+<p id="r-why"></p>
+</div>
+
+<div class="part"><span>The fix: a structure</span>
+<p>A structure tells you 4 things. Here's yours:</p>
 <dl class="work">
-<div><dt>Do</dt><dd id="r-do"></dd></div>
+<div><dt>What to do</dt><dd id="r-do"></dd></div>
 <div><dt>How much</dt><dd id="r-much"></dd></div>
 <div><dt>How often</dt><dd id="r-often"></dd></div>
+<div><dt>When to move up</dt><dd id="r-up"></dd></div>
 </dl>
-<p class="then" id="r-then"></p>
 </div>
-<div class="part"><span>Your 3 next steps</span><ol class="steps-list">
+
+<div class="part"><span>Do this</span><ol class="steps-list">
 <li id="r-first"></li>
-<li><b>Stay consistent.</b> Same days every week, for weeks, not days. Don't skip it and don't switch it up.</li>
-<li><b>Follow a structured plan.</b> One that tells you what to do, how much and when you're ready for the next step, so you stop making it up.</li>
+<li>Do it on the <b>same days every week.</b> Don't skip. Don't switch it up.</li>
+<li>Get a <b>structure for every step,</b> not just this one.</li>
 </ol></div>
 <button class="go" data-go="bridge">Then what? →</button>
 </section>
 
-<!-- 3. the bridge -->
+<!-- 3. one step isn't enough -->
 <section id="bridge" class="screen center" hidden>
-<h2>You know why now. <em>Can you fix it alone?</em></h2>
+<h2>That gets you past one step. <em>Then what?</em></h2>
 <div class="lines">
+<p>Every step needs its own structure.</p>
 <p id="b-ready"></p>
-<p>This workout gets you past one step. The next step needs a new one, and so does every step after it.</p>
-<p>Making it up as you go is how you got stuck.</p>
+<p>If you build it yourself, you're guessing again. Guessing is how you got stuck.</p>
 </div>
-<blockquote id="bridge-you" class="pull"></blockquote>
-<button class="go" data-go="fix">So how do I fix it? →</button>
+<button class="go" data-go="fix">So what do I do? →</button>
 </section>
 
-<!-- 4. the fix -->
+<!-- 4. two choices -->
 <section id="fix" class="screen center" hidden>
-<p class="eyebrow">The fix</p>
-<h2>Structure. <em>Every week.</em></h2>
-<p class="say">Follow one plan, on the same days every week, a little harder each time, until you get the skill.</p>
-<p class="small-line">You can't make it up as you go and expect to progress. Nobody can.</p>
-<p id="fix-you" class="you-line"></p>
-<button class="go" data-go="built">See how to do that →</button>
+<h2>You have <em>2 choices.</em></h2>
+<div class="choice no"><b>Build it yourself</b>
+<ul><li>Guess every step</li><li>Get stuck again</li><li>Takes years</li></ul></div>
+<div class="choice yes"><b>Get it from someone who's done it</b>
+<ul><li>Every step already laid out</li><li>Years of experience, in your hands</li><li>Start today</li></ul></div>
+<button class="go" data-go="built">Who has it? →</button>
 </section>
 
-<!-- 5. hand-off to the program -->
+<!-- 5. Josh, then the live landing page -->
 <section id="built" class="screen center" hidden>
-<h2>I built something <em>for exactly that.</em></h2>
-<p class="say">A structured plan for every step of every skill, so you always know what to do next.</p>
-<a class="cta" id="to-program" href="https://www.hardtobreakprogram.com/">Show me →</a>
+<h2>I already <em>built it for you.</em></h2>
+<p class="say">I'm Josh. I've unlocked the skills you're working on. I put every step into one structure.</p>
+<ul class="ticks">
+<li>What to do</li><li>How much</li><li>How often</li><li>When to move up</li>
+</ul>
+<p class="small-line">For every step of every skill.</p>
+<a class="cta" id="to-program" href="https://www.hardtobreakprogram.com/">Show me the plan →</a>
 </section>
 </main>
 <noscript><p class="noscript">This quiz needs JavaScript to run.</p></noscript>
 <script src="inapp.js?v=3"></script>
-<script type="module" src="stuck.js?v=3"></script>
+<script type="module" src="stuck.js?v=4"></script>
 </body></html>

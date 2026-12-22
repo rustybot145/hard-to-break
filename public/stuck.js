@@ -3,8 +3,9 @@
 // (Demand note, Nov 23 + Dec 22 sweeps). Same format as the Hockey Lab test, without the game test.
 // The psychology (like Wyatt's): broad questions about HOW they train, for any skill, so by the result they've said it
 // themselves: they make it up as they go. Every screen after that repeats one idea: you can't progress without structure.
-// 6 questions -> email -> why you're stuck + one workout + 3 next steps (2 of them: stay consistent, follow a
-// structured plan) -> "can you fix it alone?" -> structure, every week -> the live landing page.
+// 6 questions -> email -> your problem -> why it keeps happening (no structure) -> the fix: your structure (what, how much,
+// how often, when to move up) -> do this (3 steps) -> one step isn't enough -> 2 choices (build it yourself or get it
+// from someone who's done it) -> Josh built it -> the live landing page.
 // The 4 reasons are coaching calls from the answers, not scores. ALL COPY IS A DRAFT IN JOSH'S NAME (needs his OK).
 
 const el = (id) => document.getElementById(id);
@@ -51,61 +52,55 @@ const QUESTIONS = [
 ];
 const POINTS = [0, 1, 2, 3, 4], TIE = 2, LAST = QUESTIONS.length - 1;
 
-// What happens when they try (question 3) and how long (question 6): opens the "why you're stuck" paragraph
-const TRY = ["you can't do one rep of your next step yet", "you get 1 or 2 reps of your next step, then you're done", "something hurts or feels tight when you try your next step", "you can do your next step, but it looks sloppy"];
-const LONG = ["you've been stuck for a few weeks", "you've been stuck for 1 to 3 months", "you've been stuck for more than 3 months", "you've been stuck so long you've lost count"];
-// How they decide what to do (question 2): closes the paragraph. This is the "no structure" part.
+// ---------- result copy: short sentences, 5th-grade words. One idea everywhere: you need a structure. ----------
+// A structure = 4 things: what to do, how much, how often, when to move up.
+
+// How long (question 6): ends the "why it keeps happening" box
+const LONG = ["That's why you've been stuck for a few weeks.", "That's why you've been stuck for 1 to 3 months.", "That's why you've been stuck for more than 3 months.", "That's why you've lost count of how long you've been stuck."];
+// How they decide what to do (question 2): the "no structure" part, in their own answer
 const DECIDE = [
-  "And when you pick what to do by how you feel that day, nothing builds on anything. Random training gets random results.",
-  "And copying tutorials shows you the move, but not how much, how often or when to move up. So every week starts from zero.",
-  "And trying the skill over and over is a test, not a plan. Nothing in it builds the strength for the next step.",
-  "You already follow a plan, which is good. But if you're still stuck, it isn't built for this step.",
+  "You told me you do whatever you feel like that day. That's guessing.",
+  "You told me you copy tutorials. A tutorial shows you the move. It doesn't tell you how much, how often or when to move up.",
+  "You told me you just keep trying the skill. Trying isn't training.",
+  "You told me you follow a plan. But it isn't working for this step. It's the wrong structure.",
 ];
-// How they know they're ready (question 4): the first line on the bridge
+// How they know they're ready (question 4): on the "then what?" screen
 const READY = [
   "You told me you move up when it feels easy. That's a guess.",
   "You told me you move up when you hit a set number. Good. Now you need that number for every step.",
-  "You told me you don't really know when you're ready to move up.",
-  "You told me you just try the next one. That's how you end up stuck on it.",
+  "You told me you don't know when to move up. A structure tells you.",
+  "You told me you just try the next one. That's how you got stuck on it.",
 ];
-// What they do when it stalls (question 5): shown on the "structure" screen
-const STALL = [
-  "You told me that when you don't see progress, you find a new tutorial. That's starting over every time.",
-  "You told me that when you don't see progress, you train harder. More isn't the fix. The right amount, on schedule, is.",
-  "You told me that when you don't see progress, you take a break and start over. That throws away what you built.",
-  "You told me that when you don't see progress, you keep doing the same thing. A plan has to get a little harder every week.",
-];
-// How long (question 6): the line on the bridge
-const PULL = ["A few weeks stuck turns into months", "1 to 3 months stuck", "More than 3 months stuck", "You've lost count of how long you've been stuck"];
 
-// The 4 reasons, for any skill. Each returns the title, the reason, the first next step and the workout.
-const LAST_CLEAN = "The last step you can do cleanly";
+// The 4 reasons, for any skill: title, the problem in short lines, the first "do this", and their structure.
+const WELL = "The last step you can do well";
+const SAME = "2 days a week. The same days every week.";
 const RESULTS = {
   jump: () => ({
-    title: "The jump to your next step is too big.",
-    problem: "That doesn't mean you're weak. The jump between two steps is bigger than it looks, and trying the hard one over and over won't build the strength to get there.",
-    first: "Go back to the last step you can do cleanly and own it with the workout above.",
-    work: [LAST_CLEAN, "3 sets of 5–10 good reps (or 15–30 second holds)", "2 days a week", "End each session with 3 fresh tries at the step you're stuck on."],
+    title: "The next step is too big a jump.",
+    problem: ["You keep trying the hard step.", "But you haven't built the strength for it yet.", "So you stay stuck."],
+    first: "Go back to the last step you can do well.",
+    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "When all 3 sets feel easy, try the next step."],
   }),
   testing: () => ({
     title: "You're testing, not training.",
-    problem: "When you try the step until you fail, you're testing what you can do. You're not building anything new. Every failed rep tires you out and teaches your body the sloppy version.",
-    first: "Stop maxing it. Do clean sets, and stop before the move falls apart.",
+    problem: ["You try the step until you fail.", "That only shows what you can do today.", "It doesn't make you stronger."],
+    first: "Stop each set before your form gets sloppy.",
     work: picks[2] === 0
-      ? [LAST_CLEAN, "3 sets of good reps only. Stop each set before it gets sloppy.", "2 days a week", "When all 3 sets feel easy, try your next step again."]
-      : ["The step you're stuck on", "3 sets of good reps only. Stop each set before it gets sloppy.", "2 days a week", "Add a little each week."],
+      ? [WELL, "3 sets. Stop each set before it gets sloppy.", SAME, "When all 3 sets feel easy, try the next step."]
+      : ["The step you're stuck on", "3 sets. Stop each set before it gets sloppy.", SAME, "Add a little each week. Move up when it feels easy."],
   }),
   body: () => ({
     title: "Your joints aren't ready yet.",
-    problem: "Your muscles get strong faster than your wrists, elbows and shoulders do. When you push through it, you end up taking days off, and every break puts you back where you started.",
-    first: "Go lighter, with a day off in between, and let your joints catch up.",
-    work: ["The last step you can do without pain", "3 sets at the easy end: 5 reps or 15-second holds", "2 days a week, with a day off in between", "Warm up the sore spot for 5 minutes first. Sharp pain? Stop and get it checked."],
+    problem: ["Your muscles got stronger.", "Your wrists, elbows and shoulders need more time.", "When you push through pain, you take days off. Then you start over."],
+    first: "Go easier, and rest a day in between.",
+    work: ["The last step you can do with no pain", "3 sets, on the easy side: 5 reps or 15-second holds", "2 days a week, with a rest day in between", "When it feels easy and nothing hurts. Sharp pain? Stop and get it checked."],
   }),
   plan: () => ({
-    title: "You don't have a plan.",
-    problem: "Nobody told you how many sets, how often, or when you're ready for the next step. So you guess, and guessing is what keeps you stuck.",
-    first: "Do the workout above. The same one, every session, not something new.",
-    work: [LAST_CLEAN, "3 sets of 5–10 reps (or 15–30 second holds)", "The same 2 days every week", "When all 3 sets feel easy, try your next step."],
+    title: "You're guessing.",
+    problem: ["No one told you how many sets.", "Or how often.", "Or when to move up.", "So you guess, and guessing keeps you stuck."],
+    first: "Do the same workout every time. No new stuff.",
+    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "When all 3 sets feel easy, try the next step."],
   }),
 };
 
@@ -172,12 +167,12 @@ function score() {
 function fill() {
   const r = RESULTS[key]();
   el("r-title").textContent = r.title;
-  el("r-problem").textContent = `You told me ${TRY[picks[2]]}, and ${LONG[picks[5]]}. ${r.problem} ${DECIDE[picks[1]]}`;
-  [el("r-do").textContent, el("r-much").textContent, el("r-often").textContent, el("r-then").textContent] = r.work;
+  el("r-problem").replaceChildren(...r.problem.map((t) => Object.assign(document.createElement("p"), { textContent: t })));
+  el("r-big").textContent = picks[1] === 3 ? "You don't have the right structure." : "You don't have a structure.";
+  el("r-why").textContent = DECIDE[picks[1]] + " " + LONG[picks[5]];
+  [el("r-do").textContent, el("r-much").textContent, el("r-often").textContent, el("r-up").textContent] = r.work;
   el("r-first").textContent = r.first;
   el("b-ready").textContent = READY[picks[3]];
-  el("bridge-you").replaceChildren("\u201C" + PULL[picks[5]] + ". ", Object.assign(document.createElement("strong"), { textContent: picks[1] === 3 ? "The wrong plan won't change that." : "Random training won't change that." }), "\u201D");
-  el("fix-you").textContent = STALL[picks[4]] ?? "";
 }
 
 // ---------- email ----------

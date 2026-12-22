@@ -25,7 +25,7 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
     assert.equal(r.calls[0].body.email, "fan@example.com");
     const mails = r.calls.slice(1).map((c) => c.body);
     assert.deepEqual(mails.map((m) => !!m.scheduled_at), [false, true, true]);
-    assert.ok(mails[0].text.includes(RESULTS[result]([0, 1, 0, 2, 3, 2]).title.toUpperCase()));
+    assert.ok(mails[0].text.includes(RESULTS[result]([0, 1, 0, 2, 3, 2]).title));
     for (const m of mails) { assert.ok(m.text.includes("https://www.hardtobreakprogram.com/")); assert.ok(!/undefined|\$\{/.test(m.text), m.subject); }
   }
   // every answer combination builds without gaps
