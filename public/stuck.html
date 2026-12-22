@@ -9,7 +9,7 @@
 <meta name="description" content="Stuck on a step? Find out exactly why, and what to do to get to the next one. A free 60-second quiz from Trainer Josh.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stuck.css?v=2">
+<link rel="stylesheet" href="stuck.css?v=3">
 </head>
 <body>
 <main>
@@ -25,7 +25,7 @@
 <p class="meta">6 questions · no equipment needed</p>
 </section>
 
-<!-- 1. six questions (built by stuck.js) -->
+<!-- 1. six broad questions, any skill (built by stuck.js) -->
 <section id="quiz" class="screen" hidden>
 <h2 id="q-text" class="question"></h2>
 <div class="answers" id="q-answers"></div>
@@ -49,7 +49,6 @@
 
 <!-- 2b. the result: why you're stuck + workout + 3 next steps -->
 <section id="result" class="screen" hidden>
-<p class="eyebrow" id="r-where"></p>
 <h2 id="r-title"></h2>
 <div class="part lead"><span>Why you're stuck</span><p id="r-problem"></p></div>
 <div class="part"><span>Your workout</span>
@@ -72,8 +71,8 @@
 <section id="bridge" class="screen center" hidden>
 <h2>You know why now. <em>Can you fix it alone?</em></h2>
 <div class="lines">
-<p id="b-now"></p>
-<p id="b-step"></p>
+<p id="b-ready"></p>
+<p>This workout gets you past one step. The next step needs a new one, and so does every step after it.</p>
 <p>Making it up as you go is how you got stuck.</p>
 </div>
 <blockquote id="bridge-you" class="pull"></blockquote>
@@ -99,5 +98,5 @@
 </main>
 <noscript><p class="noscript">This quiz needs JavaScript to run.</p></noscript>
 <script src="inapp.js?v=3"></script>
-<script type="module" src="stuck.js?v=2"></script>
+<script type="module" src="stuck.js?v=3"></script>
 </body></html>
