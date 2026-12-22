@@ -127,3 +127,33 @@ button[disabled] { opacity: .55; cursor: default; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   h1 em { rotate: 0deg; }
 }
+
+/* ---------- phones ---------- */
+.plain { min-height: 44px; padding: 10px 16px; } /* Back / Skip: full-size tap targets */
+/* result: the button stays under the thumb while they read */
+#result > .go { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 8px 24px var(--y-glow), 0 0 0 12px var(--bg); }
+@media (max-width: 600px) {
+  main { width: calc(100% - 32px); }
+  .part { padding: 16px; }
+  .work div { grid-template-columns: 84px 1fr; gap: 10px; }
+}
+/* short phones (SE size): tighter spacing so questions and the bridge/fix screens fit without scrolling */
+@media (max-height: 700px) {
+  main { padding-top: max(12px, env(safe-area-inset-top)); }
+  .bar { height: 40px; } .bar img { width: 40px; height: 40px; }
+  .progress { margin-top: 8px; }
+  .screen { min-height: calc(100svh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding: 20px 0 24px; }
+  .screen.center { padding-bottom: 4svh; }
+  .question { font-size: 1.2rem; margin-bottom: 16px; }
+  .answers { gap: 10px; }
+  .ghost { min-height: 50px; padding: 12px 44px 12px 16px; font-size: 1rem; }
+  .go, .cta { min-height: 52px; margin-top: 18px; }
+  #intro h1 { font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
+  h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); }
+  .lines { margin-top: 14px; gap: 6px; } .lines p { font-size: 1.05rem; }
+  .pull { margin-top: 18px; font-size: 1.35rem; }
+  .say { margin-top: 14px; font-size: 1.15rem; }
+  .small-line { margin-top: 10px; font-size: 1rem; }
+  #save-form { margin-top: 16px; }
+  .lede { margin-top: 10px; font-size: 1.05rem; }
+}
