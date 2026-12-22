@@ -198,4 +198,7 @@ el("start").onclick = () => { qi = 0; question(); };
 el("q-back").onclick = () => { if (qi > 0) { qi--; question(); } };
 el("skip").onclick = () => show("result");
 for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => show(b.dataset.go);
-show("intro");
+// Local preview only: /stuck#bridge, #fix, #built or #result jumps to that screen with sample answers.
+const jump = location.hash.slice(1);
+if (!LIVE && ["result", "bridge", "fix", "built"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
+else show("intro");
