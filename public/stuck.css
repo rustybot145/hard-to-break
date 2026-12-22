@@ -90,6 +90,14 @@ button[disabled] { opacity: .55; cursor: default; }
 .work dd { font-weight: 600; line-height: 1.35; margin: 0; }
 .then { margin-top: 14px; color: var(--mute); }
 
+.steps-list { list-style: none; counter-reset: n; display: grid; gap: 14px; }
+.steps-list li { counter-increment: n; position: relative; padding-left: 40px; line-height: 1.45; font-size: 1.02rem; }
+.steps-list li:first-child { font-weight: 600; }
+.steps-list li b { color: var(--y); }
+.steps-list li::before { content: counter(n); position: absolute; left: 0; top: -1px; width: 27px; height: 27px; border-radius: 50%; background: var(--y); color: var(--on-y); font: 700 .9rem/27px var(--body); text-align: center; }
+.steps-list li { animation: rise .55s var(--ease) both; animation-delay: calc(var(--k, 0) * 90ms + .7s); }
+.steps-list li:nth-child(2) { --k: 1; } .steps-list li:nth-child(3) { --k: 2; }
+
 /* bridge, fix, built */
 .lines { display: grid; gap: 8px; margin-top: 20px; }
 .lines p { font: 600 1.2rem/1.4 var(--body); }

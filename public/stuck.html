@@ -9,7 +9,7 @@
 <meta name="description" content="Stuck on a step? Find out exactly why, and what to do to get to the next one. A free 60-second quiz from Trainer Josh.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stuck.css?v=1">
+<link rel="stylesheet" href="stuck.css?v=2">
 </head>
 <body>
 <main>
@@ -22,10 +22,10 @@
 <h1>Stuck on <em>a step?</em></h1>
 <p class="lede">Find out exactly why, and what to do to get to the next one.</p>
 <button class="go" id="start">Start →</button>
-<p class="meta">5 questions · no equipment needed</p>
+<p class="meta">6 questions · no equipment needed</p>
 </section>
 
-<!-- 1. five questions (built by stuck.js) -->
+<!-- 1. six questions (built by stuck.js) -->
 <section id="quiz" class="screen" hidden>
 <h2 id="q-text" class="question"></h2>
 <div class="answers" id="q-answers"></div>
@@ -47,12 +47,12 @@
 <button class="plain" id="skip">Skip, just show me</button>
 </section>
 
-<!-- 2b. the result: why you're stuck + your next step -->
+<!-- 2b. the result: why you're stuck + workout + 3 next steps -->
 <section id="result" class="screen" hidden>
 <p class="eyebrow" id="r-where"></p>
 <h2 id="r-title"></h2>
 <div class="part lead"><span>Why you're stuck</span><p id="r-problem"></p></div>
-<div class="part"><span>Your next step</span><p id="r-fix"></p>
+<div class="part"><span>Your workout</span>
 <dl class="work">
 <div><dt>Do</dt><dd id="r-do"></dd></div>
 <div><dt>How much</dt><dd id="r-much"></dd></div>
@@ -60,16 +60,21 @@
 </dl>
 <p class="then" id="r-then"></p>
 </div>
+<div class="part"><span>Your 3 next steps</span><ol class="steps-list">
+<li id="r-first"></li>
+<li><b>Stay consistent.</b> Same days every week, for weeks, not days. Don't skip it and don't switch it up.</li>
+<li><b>Follow a structured plan.</b> One that tells you what to do, how much and when you're ready for the next step, so you stop making it up.</li>
+</ol></div>
 <button class="go" data-go="bridge">Then what? →</button>
 </section>
 
 <!-- 3. the bridge -->
 <section id="bridge" class="screen center" hidden>
-<h2 id="b-head"></h2>
+<h2>You know why now. <em>Can you fix it alone?</em></h2>
 <div class="lines">
-<p>Every step has its own wall.</p>
-<p>Each one needs a different workout.</p>
-<p>That's what a plan is for.</p>
+<p id="b-now"></p>
+<p id="b-step"></p>
+<p>Making it up as you go is how you got stuck.</p>
 </div>
 <blockquote id="bridge-you" class="pull"></blockquote>
 <button class="go" data-go="fix">So how do I fix it? →</button>
@@ -78,9 +83,9 @@
 <!-- 4. the fix -->
 <section id="fix" class="screen center" hidden>
 <p class="eyebrow">The fix</p>
-<h2>One plan. <em>Every step.</em></h2>
-<p class="say">Know exactly what to do, how much, and when to move up, for every step. No more guessing.</p>
-<p class="small-line">Not random tutorials. One plan that always tells you what's next.</p>
+<h2>Structure. <em>Every week.</em></h2>
+<p class="say">Follow one plan, on the same days every week, a little harder each time, until you get the skill.</p>
+<p class="small-line">You can't make it up as you go and expect to progress. Nobody can.</p>
 <p id="fix-you" class="you-line"></p>
 <button class="go" data-go="built">See how to do that →</button>
 </section>
@@ -88,11 +93,11 @@
 <!-- 5. hand-off to the program -->
 <section id="built" class="screen center" hidden>
 <h2>I built something <em>for exactly that.</em></h2>
-<p class="say">Hard 2 Break. Every step of every skill, the workout for each one, and when you're ready for the next.</p>
-<a class="cta" id="to-program" href="/">Show me →</a>
+<p class="say">A structured plan for every step of every skill, so you always know what to do next.</p>
+<a class="cta" id="to-program" href="https://www.hardtobreakprogram.com/">Show me →</a>
 </section>
 </main>
 <noscript><p class="noscript">This quiz needs JavaScript to run.</p></noscript>
 <script src="inapp.js?v=3"></script>
-<script type="module" src="stuck.js?v=1"></script>
+<script type="module" src="stuck.js?v=2"></script>
 </body></html>
