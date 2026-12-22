@@ -204,3 +204,5 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
   .choice li { font-size: .95rem; }
 }
 .go.long { font-size: clamp(.98rem, 4.4vw, 1.2rem); line-height: 1.15; text-wrap: balance; }
+.ticks.plus { margin-top: 12px; }
+.ticks.plus li { color: var(--y); }
