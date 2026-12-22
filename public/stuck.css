@@ -160,6 +160,10 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
 .check input { width: 24px; height: 24px; flex: none; margin-top: 1px; accent-color: var(--y); cursor: pointer; }
 .check:has(input:checked) { color: var(--ink); }
 
+/* the open question at the end of each screen: the button answers it */
+.ask { margin-top: 24px; font: 600 1.2rem/1.4 var(--body); color: var(--y); text-wrap: balance; }
+.ask + .go { margin-top: 12px; }
+
 /* ---------- phones ---------- */
 .plain { min-height: 44px; padding: 10px 16px; } /* Back / Skip: full-size tap targets */
 /* result: the button stays under the thumb while they read */
@@ -189,5 +193,14 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
   .say { margin-top: 14px; font-size: 1.15rem; }
   .small-line { margin-top: 10px; font-size: 1rem; }
   #save-form { margin-top: 16px; }
+  .ask { margin-top: 16px; font-size: 1.08rem; }
   .lede { margin-top: 10px; font-size: 1.05rem; }
 }
+/* very short phones (first iPhone SE): the future and choices screens fit */
+@media (max-height: 600px) {
+  .screen.center { padding-top: 12px; padding-bottom: 8px; }
+  .lines { gap: 6px; } .lines p { font-size: 1rem; line-height: 1.35; }
+  .ask { margin-top: 12px; font-size: 1rem; }
+  .choice li { font-size: .95rem; }
+}
+.go.long { font-size: clamp(.98rem, 4.4vw, 1.2rem); line-height: 1.15; text-wrap: balance; }
