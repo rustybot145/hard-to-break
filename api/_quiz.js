@@ -2,7 +2,7 @@
 // The quiz's answers come in as picks (6 numbers, 0-3) and result (jump | testing | body | plan).
 // Same result copy as public/stuck.js: change one, change the other (test-quiz-emails.js checks the titles match).
 // 3 plain-text emails from Josh, no price (the landing page does that):
-//   now:      your result: your problem, why it keeps happening, your structure, do this
+//   now:      your result: your problem, why you're stuck, your workout, your 3 next steps
 //   +1 day:   did you train yet? (consistency, the structure is mine)
 //   +2 days:  you can't make it up as you go (structure), last one
 // ALL COPY IS A DRAFT IN JOSH'S NAME (needs his OK).
@@ -17,27 +17,27 @@ const RESULTS = {
     title: "The next step is too big a jump.",
     problem: ["You keep trying the hard step.", "But you haven't built the strength for it yet.", "So you stay stuck."],
     first: "Go back to the last step you can do well.",
-    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "When all 3 sets feel easy, try the next step."],
+    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "Move up when all 3 sets feel easy."],
   }),
   testing: (p) => ({
     title: "You're testing, not training.",
     problem: ["You try the step until you fail.", "That only shows what you can do today.", "It doesn't make you stronger."],
     first: "Stop each set before your form gets sloppy.",
     work: p[2] === 0
-      ? [WELL, "3 sets. Stop each set before it gets sloppy.", SAME, "When all 3 sets feel easy, try the next step."]
+      ? [WELL, "3 sets. Stop each set before it gets sloppy.", SAME, "Move up when all 3 sets feel easy."]
       : ["The step you're stuck on", "3 sets. Stop each set before it gets sloppy.", SAME, "Add a little each week. Move up when it feels easy."],
   }),
   body: (p) => ({
     title: "Your joints aren't ready yet.",
     problem: ["Your muscles got stronger.", "Your wrists, elbows and shoulders need more time.", "When you push through pain, you take days off. Then you start over."],
     first: "Go easier, and rest a day in between.",
-    work: ["The last step you can do with no pain", "3 sets, on the easy side: 5 reps or 15-second holds", "2 days a week, with a rest day in between", "When it feels easy and nothing hurts. Sharp pain? Stop and get it checked."],
+    work: ["The last step you can do with no pain", "3 sets, on the easy side: 5 reps or 15-second holds", "2 days a week, with a rest day in between", "Move up when it feels easy and nothing hurts. Sharp pain? Stop and get it checked."],
   }),
   plan: (p) => ({
     title: "You're guessing.",
     problem: ["No one told you how many sets.", "Or how often.", "Or when to move up.", "So you guess, and guessing keeps you stuck."],
     first: "Do the same workout every time. No new stuff.",
-    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "When all 3 sets feel easy, try the next step."],
+    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "Move up when all 3 sets feel easy."],
   }),
 };
 
@@ -71,20 +71,18 @@ function quizEmails(result, picks) {
       "Hey, it's Josh.", "",
       "Here's your quiz result.", "",
       "YOUR PROBLEM",
-      r.title, ...r.problem, "",
-      "WHY IT KEEPS HAPPENING",
-      picks[1] === 3 ? "You don't have the right structure." : "You don't have a structure.",
-      DECIDE[picks[1]], "",
-      "THE FIX: A STRUCTURE",
-      "A structure tells you 4 things. Here's yours:",
-      `What to do: ${what}`,
+      r.title, "",
+      "WHY YOU'RE STUCK",
+      [...r.problem, picks[1] === 3 ? "And you don't have the right structure." : "And you don't have a structure.", DECIDE[picks[1]]].join(" "), "",
+      "YOUR WORKOUT",
+      `Do: ${what}`,
       `How much: ${much}`,
       `How often: ${often}`,
-      `When to move up: ${up}`, "",
-      "DO THIS",
+      up, "",
+      "YOUR 3 NEXT STEPS",
       `1. ${r.first}`,
-      "2. Do it on the same days every week. Don't skip. Don't switch it up.",
-      "3. Get a structure for every step, not just this one.", "",
+      "2. Stay consistent. Same days every week. Don't skip. Don't switch it up.",
+      "3. Follow a structure. It tells you what to do, how much, how often and when to move up, for every step.", "",
       "Number 3 is the hard part. Building it yourself means guessing again.", "",
       `I already built it, for every step of every skill: ${BUY}`, "",
       "Talk soon,", "Josh", ...bye] },

@@ -134,11 +134,8 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
 .question { font-size: clamp(1.25rem, 5vw, 1.45rem); }
 .part p, .lines p, .say, .steps-list li, .choice li, .ticks li, .work dd { font-size: 1.125rem; line-height: 1.45; }
 .part > span { font-size: .9rem; }
-#r-problem { display: grid; gap: 4px; }
-#r-problem p { font-weight: 600; }
 .part .big { font: 400 1.35rem/1.15 var(--display); text-transform: uppercase; color: var(--y); margin-bottom: 8px; }
 .work { gap: 12px; }
-.work div { grid-template-columns: 1fr; gap: 2px; }
 .work dt { font-size: .88rem; color: var(--y); }
 .steps-list li:first-child { font-weight: 600; }
 .steps-list li b { color: var(--ink); font-weight: 600; }
