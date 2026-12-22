@@ -3,8 +3,8 @@
 // (Demand note, Nov 23 + Dec 22 sweeps). Same format as the Hockey Lab test, without the game test.
 // The psychology (like Wyatt's): broad questions about HOW they train, for any skill, so by the result they've said it
 // themselves: they make it up as they go. Every screen after that repeats one idea: you can't progress without structure.
-// 6 questions -> email -> your problem -> why you're stuck (one paragraph, ends on: no structure) -> your workout ->
-// your 3 next steps (the fix, stay consistent, follow a structure) -> one step isn't enough -> 2 choices (build it yourself or get it
+// 6 questions -> email -> your problem -> why you're stuck (one paragraph, ends on: no structure) ->
+// what you need to do (the fix, stay consistent, follow a structure) -> one step isn't enough -> 2 choices (build it yourself or get it
 // from someone who's done it) -> Josh built it -> the live landing page.
 // The 4 reasons are coaching calls from the answers, not scores. ALL COPY IS A DRAFT IN JOSH'S NAME (needs his OK).
 
@@ -72,35 +72,27 @@ const READY = [
   "You told me you just try the next one. That's how you got stuck on it.",
 ];
 
-// The 4 reasons, for any skill: title, the problem in short lines, the first "do this", and their structure.
-const WELL = "The last step you can do well";
-const SAME = "2 days a week. The same days every week.";
+// The 4 reasons, for any skill: title, the problem in short lines, and the first thing to do.
 const RESULTS = {
   jump: () => ({
     title: "The next step is too big a jump.",
     problem: ["You keep trying the hard step.", "But you haven't built the strength for it yet.", "So you stay stuck."],
-    first: "Go back to the last step you can do well.",
-    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "Move up when all 3 sets feel easy."],
+    first: "Go back to the last step you can do well. Get strong there before you try the hard one again.",
   }),
   testing: () => ({
     title: "You're testing, not training.",
     problem: ["You try the step until you fail.", "That only shows what you can do today.", "It doesn't make you stronger."],
-    first: "Stop each set before your form gets sloppy.",
-    work: picks[2] === 0
-      ? [WELL, "3 sets. Stop each set before it gets sloppy.", SAME, "Move up when all 3 sets feel easy."]
-      : ["The step you're stuck on", "3 sets. Stop each set before it gets sloppy.", SAME, "Add a little each week. Move up when it feels easy."],
+    first: "Stop trying the step until you fail. Do clean reps, and stop before your form gets sloppy.",
   }),
   body: () => ({
     title: "Your joints aren't ready yet.",
     problem: ["Your muscles got stronger.", "Your wrists, elbows and shoulders need more time.", "When you push through pain, you take days off. Then you start over."],
-    first: "Go easier, and rest a day in between.",
-    work: ["The last step you can do with no pain", "3 sets, on the easy side: 5 reps or 15-second holds", "2 days a week, with a rest day in between", "Move up when it feels easy and nothing hurts. Sharp pain? Stop and get it checked."],
+    first: "Go easier, and rest a day in between. Let your joints catch up. Sharp pain? Stop and get it checked.",
   }),
   plan: () => ({
     title: "You're guessing.",
     problem: ["No one told you how many sets.", "Or how often.", "Or when to move up.", "So you guess, and guessing keeps you stuck."],
-    first: "Do the same workout every time. No new stuff.",
-    work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "Move up when all 3 sets feel easy."],
+    first: "Pick one workout and do it every time. Stop switching to new stuff.",
   }),
 };
 
@@ -169,8 +161,6 @@ function fill() {
   const none = picks[1] === 3 ? "And you don't have the right structure." : "And you don't have a structure.";
   el("r-title").textContent = r.title;
   el("r-problem").textContent = [...r.problem, none, DECIDE[picks[1]], LONG[picks[5]]].join(" ");
-  [el("r-do").textContent, el("r-much").textContent, el("r-often").textContent] = r.work;
-  el("r-then").textContent = r.work[3];
   el("r-first").textContent = r.first;
   el("b-ready").textContent = READY[picks[3]];
 }
