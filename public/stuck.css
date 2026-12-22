@@ -161,7 +161,8 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
 .check:has(input:checked) { color: var(--ink); }
 
 /* the open question at the end of each screen: the button answers it */
-.ask { margin-top: 24px; font: 600 1.2rem/1.4 var(--body); color: var(--y); text-wrap: balance; }
+.ask { margin-top: 24px; font: 600 1.2rem/1.4 var(--body); color: var(--ink); text-wrap: balance; }
+.ask em { font-style: normal; color: var(--y); }
 .ask + .go { margin-top: 12px; }
 
 /* ---------- phones ---------- */
@@ -204,5 +205,11 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
   .choice li { font-size: .95rem; }
 }
 .go.long { font-size: clamp(.98rem, 4.4vw, 1.2rem); line-height: 1.15; text-wrap: balance; }
-.ticks.plus { margin-top: 12px; }
-.ticks.plus li { color: var(--y); }
+.quote { margin: 20px 0 0; padding: 16px 18px; border-left: 3px solid var(--y); border-radius: 4px var(--r) var(--r) 4px; background: var(--bg-2); }
+.quote blockquote { margin: 0; font-size: 1.05rem; line-height: 1.5; font-style: italic; }
+.quote figcaption { margin-top: 10px; font-size: .92rem; line-height: 1.4; color: var(--mute); }
+.quote figcaption b { color: var(--ink); font-style: normal; }
+@media (max-height: 700px) { .quote { margin-top: 14px; padding: 12px 14px; } .quote blockquote { font-size: .98rem; line-height: 1.42; } }
+#built > .cta { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 8px 24px var(--y-glow), 0 0 0 12px var(--bg); }
+#built .ticks { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+#built .ticks.solo { grid-template-columns: 1fr; margin-top: 10px; }
