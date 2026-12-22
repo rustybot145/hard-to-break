@@ -183,11 +183,12 @@ el("save-form").addEventListener("submit", async (e) => {
   const email = el("email").value.trim();
   msg.hidden = false;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Check that email and try again."; return; }
+  if (!el("consent").checked) { msg.textContent = "Tick the box so I can email you. Or skip for now."; return; }
   button.disabled = true; msg.textContent = "Saving…";
   try {
     if (LIVE) {
       const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "quiz", result: key, picks, company: form.company.value }) });
+        body: JSON.stringify({ email, source: "quiz", consent: true, result: key, picks, company: form.company.value }) });
       if (!res.ok) throw new Error(res.status);
     } else await new Promise((r) => setTimeout(r, 400)); // local preview: no emails sent
     msg.hidden = true;

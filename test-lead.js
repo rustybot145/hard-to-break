@@ -19,7 +19,7 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
 (async () => {
   // quiz: every result, contact + 3 emails, 2 of them scheduled
   for (const result of KEYS) {
-    const r = await run({ email: "Fan@Example.com", source: "quiz", result, picks: [0, 1, 0, 2, 3, 2] });
+    const r = await run({ email: "Fan@Example.com", source: "quiz", consent: true, result, picks: [0, 1, 0, 2, 3, 2] });
     assert.equal(r.code, 200, result);
     assert.equal(r.calls.length, 4);
     assert.equal(r.calls[0].body.email, "fan@example.com");
@@ -33,23 +33,26 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
     const picks = [...Array(6)].map((_, i) => Math.floor(n / 4 ** i) % 4);
     for (const result of KEYS) for (const m of require("./api/_quiz.js").quizEmails(result, picks)) assert.ok(!/undefined/.test(m.text.join("\n")));
   }
+  // no consent: refused, nothing saved
+  const nc = await run({ email: "a@b.co", source: "quiz", result: "jump", picks: [0, 0, 0, 0, 0, 0] });
+  assert.equal(nc.code, 400); assert.equal(nc.calls.length, 0);
   // bad quiz input
   for (const bad of [{ result: "nope", picks: [0, 0, 0, 0, 0, 0] }, { result: "jump", picks: [0, 0, 0] }, { result: "jump", picks: [0, 0, 0, 0, 0, 9] }, { result: "jump" }])
-    assert.equal((await run({ email: "a@b.co", source: "quiz", ...bad })).code, 400);
+    assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, ...bad })).code, 400);
   // guide path still works
   const g = await run({ email: "a@b.co", skill: "handstand", step: 4 });
   assert.equal(g.code, 200); assert.equal(g.calls.length, 4); assert.match(g.calls[1].body.subject, /handstand/);
   // other checks
-  assert.equal((await run({ email: "a@b.co", source: "quiz", result: "jump", picks: [0, 0, 0, 0, 0, 0] }, "https://evil.example")).code, 403);
-  assert.equal((await run({ email: "nope", source: "quiz", result: "jump", picks: [0, 0, 0, 0, 0, 0] })).code, 400);
+  assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] }, "https://evil.example")).code, 403);
+  assert.equal((await run({ email: "nope", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] })).code, 400);
   assert.equal((await run({ email: "a@b.co", company: "bot", source: "quiz" })).calls.length, 0);
   process.env.RESEND_QUIZ_SEGMENT_ID = "seg_quiz";
-  assert.deepEqual((await run({ email: "a@b.co", source: "quiz", result: "plan", picks: [0, 0, 0, 0, 0, 0] })).calls[0].body.segments, [{ id: "seg_quiz" }]);
+  assert.deepEqual((await run({ email: "a@b.co", source: "quiz", consent: true, result: "plan", picks: [0, 0, 0, 0, 0, 0] })).calls[0].body.segments, [{ id: "seg_quiz" }]);
   // titles match the quiz page
   const page = fs.readFileSync("public/stuck.js", "utf8");
   for (const k of KEYS) assert.ok(page.includes(RESULTS[k]([1, 1, 1, 1, 1, 1]).title), "title differs from stuck.js: " + k);
   // no env: 503
   delete process.env.RESEND_API_KEY;
-  assert.equal((await run({ email: "a@b.co", source: "quiz", result: "jump", picks: [0, 0, 0, 0, 0, 0] })).code, 503);
+  assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] })).code, 503);
   console.log("lead.js: all checks passed");
 })().catch((e) => { console.error(e); process.exit(1); });

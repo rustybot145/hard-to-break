@@ -1,5 +1,5 @@
 // POST /api/lead {email, skill, step}: the free guide's "Get your workout by email".
-// POST /api/lead {email, source: "quiz", result, picks}: the "Stuck on a step?" quiz (/stuck). Its 3 emails are in _quiz.js.
+// POST /api/lead {email, source: "quiz", consent: true, result, picks}: the "Stuck on a step?" quiz (/stuck). Its 3 emails are in _quiz.js.
 // Saves the email as a Resend contact and sends 3 plain-text emails from Josh:
 //   now:      your workout (the win) + a short pivot to the $68
 //   +1 day:   did you try it? where people get stuck, the gap, the $68
@@ -26,6 +26,7 @@ module.exports = async (req, res) => {
   const quiz = body.source === "quiz";
   const id = String(body.skill || ""), sk = STEPS[id];
   const qMails = quiz ? quizEmails(body.result, body.picks) : null;
+  if (quiz && body.consent !== true) return res.status(400).json({ error: "Consent required" }); // the quiz's email checkbox
   if (quiz ? !qMails : !sk) return res.status(400).json({ error: quiz ? "Invalid quiz answers" : "Invalid skill" });
   const step = sk && Number.isInteger(body.step) && body.step >= 1 && body.step <= sk.steps.length ? body.step : 1;
 
