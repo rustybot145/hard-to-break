@@ -181,8 +181,7 @@ function fill() {
 }
 
 // ---------- email ----------
-// NOTE: /api/lead still expects the free guide's skill + step. Before this goes live it needs a quiz branch
-// (source: "quiz") with its own emails; until then a live sign-up would be refused.
+// Posts to /api/lead with source: "quiz"; the 3 follow-up emails are in api/_quiz.js.
 el("save-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target, msg = el("save-msg"), button = form.querySelector("button");

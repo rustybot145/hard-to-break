@@ -1,11 +1,14 @@
 // POST /api/lead {email, skill, step}: the free guide's "Get your workout by email".
+// POST /api/lead {email, source: "quiz", result, picks}: the "Stuck on a step?" quiz (/stuck). Its 3 emails are in _quiz.js.
 // Saves the email as a Resend contact and sends 3 plain-text emails from Josh:
 //   now:      your workout (the win) + a short pivot to the $68
 //   +1 day:   did you try it? where people get stuck, the gap, the $68
 //   +2 days:  every week you guess, last nudge
 // LIMIT: Resend can't see Whop sales, so someone who buys in between still gets emails 2 and 3 (each says "already joined? ignore this").
 // Fix later with a Whop payment webhook that cancels their scheduled emails.
-// Env (Vercel): RESEND_API_KEY, RESEND_FROM (e.g. Trainer Josh <josh@hardtobreakprogram.com>), optional RESEND_SEGMENT_ID.
+// Env (Vercel): RESEND_API_KEY, RESEND_FROM (e.g. Trainer Josh <josh@hardtobreakprogram.com>), optional RESEND_SEGMENT_ID,
+// optional RESEND_QUIZ_SEGMENT_ID (quiz leads; falls back to RESEND_SEGMENT_ID).
+const { quizEmails } = require("./_quiz.js");
 const STEPS = require("./steps.json"); // made from public/guide-data.js: { id: { name, goal, steps: [[name, dose]] } }
 const ALLOWED = ["https://www.hardtobreakprogram.com", "https://hardtobreakprogram.com"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,9 +23,11 @@ module.exports = async (req, res) => {
   if (body.company) return res.status(200).json({ ok: true }); // honeypot
   const email = String(body.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) return res.status(400).json({ error: "Invalid email" });
+  const quiz = body.source === "quiz";
   const id = String(body.skill || ""), sk = STEPS[id];
-  if (!sk) return res.status(400).json({ error: "Invalid skill" });
-  const step = Number.isInteger(body.step) && body.step >= 1 && body.step <= sk.steps.length ? body.step : 1;
+  const qMails = quiz ? quizEmails(body.result, body.picks) : null;
+  if (quiz ? !qMails : !sk) return res.status(400).json({ error: quiz ? "Invalid quiz answers" : "Invalid skill" });
+  const step = sk && Number.isInteger(body.step) && body.step >= 1 && body.step <= sk.steps.length ? body.step : 1;
 
   const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM;
   if (!key || !from) return res.status(503).json({ error: "Not configured" });
@@ -32,13 +37,14 @@ module.exports = async (req, res) => {
 
   try {
     const contact = { email, unsubscribed: false };
-    if (process.env.RESEND_SEGMENT_ID) contact.segments = [{ id: process.env.RESEND_SEGMENT_ID }];
+    const segment = quiz ? process.env.RESEND_QUIZ_SEGMENT_ID || process.env.RESEND_SEGMENT_ID : process.env.RESEND_SEGMENT_ID; // quiz leads can get their own list
+    if (segment) contact.segments = [{ id: segment }];
     const c = await api("/contacts", contact);
     if (!c.ok && c.status !== 409) { console.error("resend contact", c.status, (await c.text()).slice(0, 300)); return res.status(502).json({ error: "Could not save" }); }
 
-    const [move, dose] = sk.steps[step - 1];
     const now = Date.now();
-    for (const m of emails(sk, id, step, move, dose)) {
+    const mails = quiz ? qMails : emails(sk, id, step, ...sk.steps[step - 1]);
+    for (const m of mails) {
       const r = await api("/emails", { from, to: [email], subject: m.subject, text: m.text.join("\n"), ...(m.at ? { scheduled_at: new Date(now + m.at).toISOString() } : {}) });
       if (!r.ok) console.error("resend email", m.subject, r.status, (await r.text()).slice(0, 300)); // the contact is saved either way
     }

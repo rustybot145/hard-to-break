@@ -43,3 +43,9 @@ Checked with axe-core (WCAG 2.2 AA) at phone and laptop sizes, including the gui
 - Nothing ships in Josh's name without his OK. Refund line stays "All sales are final". No fake urgency or reference prices (agreement §9).
 - The free guide uses only his public Instagram content, never the paid lessons.
 - Don't call anything "AI" unless it calls a model (the Workout Builder doesn't).
+
+## Free quiz: "Stuck on a step?" (/stuck)
+6 broad questions → email (or skip) → why you're stuck + workout + 3 next steps → live landing page.
+Emails: `POST /api/lead {email, source: "quiz", result, picks}` saves the Resend contact and sends 3 plain-text emails (now, +1 day, +2 days). The copy is in `api/_quiz.js`. Result titles must match `public/stuck.js`, and `node test-lead.js` checks this.
+Env (Vercel): `RESEND_API_KEY`, `RESEND_FROM` (both needed; the API returns 503 without them), optional `RESEND_QUIZ_SEGMENT_ID` (quiz leads list, falls back to `RESEND_SEGMENT_ID`).
+Test: `node test-lead.js` (fake Resend, no emails sent).
