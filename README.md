@@ -49,3 +49,12 @@ Checked with axe-core (WCAG 2.2 AA) at phone and laptop sizes, including the gui
 Emails: `POST /api/lead {email, source: "quiz", result, picks}` saves the Resend contact and sends 3 plain-text emails (now, +1 day, +2 days). The copy is in `api/_quiz.js`. Result titles must match `public/stuck.js`, and `node test-lead.js` checks this.
 Env (Vercel): `RESEND_API_KEY`, `RESEND_FROM` (both needed; the API returns 503 without them), optional `RESEND_QUIZ_SEGMENT_ID` (quiz leads list, falls back to `RESEND_SEGMENT_ID`).
 Test: `node test-lead.js` (fake Resend, no emails sent).
+
+### Quiz offer, video results and tracking (Dec 22)
+- **/stuck now ends in its own checkout.** After "I already built it for you", the "Real results" section holds Ben's muscle-up clip, his front lever before/after clips and Michael's quote. "Show me the proven plan" then opens the offer screen. It shows their problem → the fix (a structure) → Hard 2 Break, then Josh's video (promo.mp4). At his call to action (2:28, `CTA_AT` in stuck.js) the price, the 2 bonuses and the Whop checkout appear. Local preview: `/stuck?cta=3#offer`.
+- **The waitlist bonus is on the main sales page.** It covers the Stretch routines and the Bonus video module. Every buy link on `/` and in the quiz goes to `plan_260bpocwoYkFm` (Hard 2 Break + Bonus Material).
+- **Tracking (`public/track.js`)** sends each event to the Whop pixel and the Meta pixel. On localhost it only logs to the console and `h2b.log`; add `?debug` on the live site to see the log there.
+  - **Turn Meta on:** put the pixel ID in `META_PIXEL_ID` at the top of track.js. The CSP in vercel.json already allows Meta.
+  - **Quiz events:** quiz_view, quiz_start, quiz_answer (q, a), quiz_complete (result), quiz_email (Lead), quiz_skip_email, quiz_screen_<name> (offer = ViewContent), quiz_proof_video, quiz_see_more, quiz_video_play/10/25/50/75, quiz_offer_shown, checkout_quiz (InitiateCheckout, $68), quiz_to_sales_page.
+  - **Sales page events:** view_sales_page (ViewContent), checkout_sales_page (InitiateCheckout), video_25/50/75/100.
+  - **UTM and fbclid** are kept for the visit and added to every event. The UTM tags are also added to the Whop checkout links.

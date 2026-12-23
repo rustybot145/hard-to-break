@@ -1,13 +1,19 @@
-// Bonus landing pages (/bonus, /stretch): tells the Whop pixel about the visit and each buy click, apart from the
-// sales page versions. <body data-track="waitlist_page" data-plan="plan_..."> names the page and its own Whop plan,
-// so its sales are already separate in Whop. Events: view_<track>, checkout_<track>.
+// Sales pages (/, /bonus, /stretch): the visit and each buy click, through track.js (Whop pixel + Meta pixel).
+// <body data-track="sales_page" data-plan="plan_..."> names the page and its Whop plan, so each page's sales stay separate.
+// Events: view_<track> (+ ViewContent), checkout_<track> (+ InitiateCheckout, $68), video_25/50/75/100 on Josh's video.
 document.addEventListener("DOMContentLoaded", () => {
   const { track: name, plan } = document.body.dataset;
-  const track = (...args) => { try { window.whop && whop.track(...args); } catch {} };
-  track("view_content", { variant_id: plan });
-  track(`view_${name}`);
-  document.querySelectorAll('a[href^="https://whop.com/checkout/"]').forEach((a) => a.addEventListener("click", () => {
-    track("initiate_checkout", { value: 48, currency: "USD", variant_id: plan });
-    track(`checkout_${name}`);
-  }));
+  const t = (...a) => window.h2b && h2b.track(...a);
+  const price = { value: 68, currency: "USD", variant_id: plan, content_ids: [plan], content_type: "product" };
+  t(`view_${name}`, price, "ViewContent");
+  document.querySelectorAll('a[href^="https://whop.com/checkout/"]').forEach((a) => {
+    if (window.h2b) a.href = h2b.checkout(a.href); // the ad or link that brought them rides along to Whop
+    a.addEventListener("click", () => t(`checkout_${name}`, price, "InitiateCheckout"));
+  });
+  // how much of Josh's video they watch with sound on (the muted autoplay preview doesn't count)
+  const v = document.querySelector("video[data-vsl]"), hit = new Set();
+  v?.addEventListener("timeupdate", () => {
+    if (!v.duration || v.muted) return;
+    for (const p of [25, 50, 75, 100]) if (!hit.has(p) && v.currentTime / v.duration >= p / 100 - 0.01) { hit.add(p); t(`video_${p}`, { video: "promo" }); }
+  });
 });
