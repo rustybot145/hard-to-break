@@ -7,7 +7,7 @@ Everything online at **https://www.hardtobreakprogram.com** for Josh Heald's **H
 | `/` | Main sales page (2 free gifts for the next 30 buyers) | `plan_260bpocwoYkFm` |
 | `/stretch` | Sales page for people coming from the free guide (+ stretch routines, blue) | `plan_QEyMeXVQDgVlu` |
 | `/bonus` | Sales page with the 2 bonuses, linked from the waitlist emails and stories (purple) | `plan_260bpocwoYkFm` |
-| `/guide` | The original free step-by-step guide (public/guide.html, guide.js, guide.css, guide-data.js, clips/g-*). Put back on Dec 23 (Ben). Its email form saves the contact to the Hard 2 Break email list (h2b_source=guide, h2b_skill) and sends one workout email now, nothing scheduled. | |
+| `/guide` | The original free step-by-step guide as it was on Dec 5 (commit 815b5f1): each skill's steps with Back/Next, the PDF, the /stretch offer on the finish screen. No Yes/No, no how-it-works or sales video, no email form. Put back Dec 23 (Ben). api/lead.js still accepts the old guide form but nothing posts to it. | |
 | `/quiz` | The free "Stuck on a step?" quiz (public/quiz.html, with stuck.css and stuck.js). New link Dec 23. `/free` is the same quiz with no email step (for the email list). | |
 | `/builder`, `/gear`, `/recovery` | Tools embedded in the Whop program (Workout Builder, Recommended Gear, Stretch Routines). Only whop.com may frame them | |
 | `/terms`, `/privacy` | Terms of Use and Privacy Policy | |
