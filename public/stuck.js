@@ -80,27 +80,54 @@ const READY = [
 // The 4 reasons, for any skill: title, the problem in short lines, and today's workout.
 const WELL = "The last step you can do well";
 const SAME = "2 days a week. The same days every week.";
+// The 4 reasons, for any skill. Like Wyatt's result: why you're stuck -> what it looks like -> what to do -> today's
+// workout (named, step by step) -> every week after that. "work" is the short version the first email uses (api/_quiz.js).
+const WARM = "Warm up for 5 minutes: wrist circles, arm circles and a few easy reps.";
+const REST = "Rest 2 minutes between sets.";
 const RESULTS = {
   jump: () => ({
     title: "The next step is too big a jump.",
     problem: ["You keep trying the hard step.", "But you haven't built the strength for it yet.", "So you stay stuck."],
+    looks: "You try the new step. You get close, but you can't hold it or finish the rep. Next time, the same thing happens. Weeks go by, and nothing changes.",
+    how: "Go back to the last step you can do well. Make it strong until it feels easy. Then the next step stops feeling like a jump.",
+    name: "Build the bridge",
+    steps: [WARM, "Do the last step you can do well: 3 sets of 5–10 reps, or hold it for 15–30 seconds.", REST + " Stop each set with 1 or 2 good reps left.", "At the end, try the hard step one time, just to feel it. Only once. Don't grind it."],
+    week: [SAME, "Move up when all 3 sets feel easy."],
     work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "Move up when all 3 sets feel easy."],
   }),
-  testing: () => ({
-    title: "You're testing, not training.",
-    problem: ["You try the step until you fail.", "That only shows what you can do today.", "It doesn't make you stronger."],
-    work: picks[2] === 0
-      ? [WELL, "3 sets. Stop each set before it gets sloppy.", SAME, "Move up when all 3 sets feel easy."]
-      : ["The step you're stuck on", "3 sets. Stop each set before it gets sloppy.", SAME, "Add a little each week. Move up when it feels easy."],
-  }),
+  testing: () => {
+    const easy = picks[2] === 0; // can't do one rep yet: train the step before it
+    return {
+      title: "You're testing, not training.",
+      problem: ["You try the step until you fail.", "That only shows what you can do today.", "It doesn't make you stronger."],
+      looks: "You try the skill over and over. You get a rep or two, then it falls apart. You finish tired, but no stronger than when you started.",
+      how: "Stop going until you fail. Do clean sets, and stop each one before it gets sloppy. Clean reps make you stronger. Failed reps just make you tired.",
+      name: "Clean sets only",
+      steps: [WARM, (easy ? "Do the last step you can do well" : "Do the step you're stuck on") + ": 3 sets. Stop each set while it still looks good.", REST + " If a rep breaks down, that set is over.", "Film one set. Watch it. If your form broke, stop one rep earlier next time."],
+      week: [SAME, easy ? "Move up when all 3 sets feel easy." : "Add a little each week: 1 more rep, or 5 more seconds."],
+      work: easy
+        ? [WELL, "3 sets. Stop each set before it gets sloppy.", SAME, "Move up when all 3 sets feel easy."]
+        : ["The step you're stuck on", "3 sets. Stop each set before it gets sloppy.", SAME, "Add a little each week. Move up when it feels easy."],
+    };
+  },
   body: () => ({
     title: "Your joints aren't ready yet.",
     problem: ["Your muscles got stronger.", "Your wrists, elbows and shoulders need more time.", "When you push through pain, you take days off. Then you start over."],
+    looks: "Your wrists, elbows or shoulders feel sore or tight after you train. Some days you have to skip. Then you start over, and it happens again.",
+    how: "Train on the easy side, so your joints can catch up to your muscles. Warm up your joints every time. Pain means stop, not push harder.",
+    name: "Joint-safe day",
+    steps: ["Warm up for 5–10 minutes: wrist circles, arm circles and light band pulls.", "Do the last step you can do with no pain: 3 sets of 5 reps, or 15-second holds.", REST + " If anything hurts, stop for today.", "Finish with 5 minutes of easy stretching for your wrists and shoulders."],
+    week: ["2 days a week, with a rest day in between.", "Move up when it feels easy and nothing hurts. Sharp pain? Stop and get it checked."],
     work: ["The last step you can do with no pain", "3 sets, on the easy side: 5 reps or 15-second holds", "2 days a week, with a rest day in between", "Move up when it feels easy and nothing hurts. Sharp pain? Stop and get it checked."],
   }),
   plan: () => ({
     title: "You're guessing.",
     problem: ["No one told you how many sets.", "Or how often.", "Or when to move up.", "So you guess, and guessing keeps you stuck."],
+    looks: "Every workout is different. Some days you do a lot, some days a little. You never know if it's too much or too little, so you can't tell if you're getting better.",
+    how: "Pick one step. Do the same sets on the same days. Write it down. When it feels easy, move up. That's a structure.",
+    name: "Same plan, every time",
+    steps: [WARM, "Do the last step you can do well: 3 sets of 5–10 reps, or hold it for 15–30 seconds.", REST, "Write down what you did. Next time, try to beat it by 1 rep or a few seconds."],
+    week: [SAME, "Move up when all 3 sets feel easy."],
     work: [WELL, "3 sets of 5–10 reps (or hold for 15–30 seconds)", SAME, "Move up when all 3 sets feel easy."],
   }),
 };
@@ -173,8 +200,12 @@ function fill() {
   const none = picks[1] === 3 ? "And you don't have the right structure." : "And you don't have a structure.";
   el("r-title").textContent = r.title;
   el("r-problem").textContent = [...r.problem, none, DECIDE[picks[1]], LONG[picks[5]]].join(" ");
-  [el("r-do").textContent, el("r-much").textContent, el("r-often").textContent] = r.work;
-  el("r-then").textContent = r.work[3];
+  el("r-looks").textContent = r.looks;
+  el("r-how").textContent = r.how;
+  el("r-name").textContent = r.name;
+  const li = (x) => Object.assign(document.createElement("li"), { textContent: x });
+  el("r-steps").replaceChildren(...r.steps.map(li));
+  el("r-week").replaceChildren(...r.week.map(li));
   el("b-ready").textContent = READY[picks[3]];
   el("fix-for").textContent = "Your problem: " + r.title[0].toLowerCase() + r.title.slice(1).replace(/\.$/, "");
 }
