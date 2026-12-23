@@ -138,5 +138,11 @@
       "destination": "/guide",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/free",
+      "destination": "/guide"
+    }
   ]
 }
