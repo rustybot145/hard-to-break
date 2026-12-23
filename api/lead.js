@@ -8,6 +8,8 @@
 // Fix later with a Whop payment webhook that cancels their scheduled emails.
 // Env (Vercel): RESEND_API_KEY, RESEND_FROM (e.g. Trainer Josh <josh@hardtobreakprogram.com>), optional RESEND_SEGMENT_ID,
 // optional RESEND_QUIZ_SEGMENT_ID (quiz leads; falls back to RESEND_SEGMENT_ID).
+// Quiz emails are OFF (Dec 22, Ben): the quiz only saves the contact to Resend to build the list.
+// To send the 3 quiz emails later, set RESEND_QUIZ_SEND=on and RESEND_FROM in Vercel.
 const { quizEmails } = require("./_quiz.js");
 const STEPS = require("./steps.json"); // made from public/guide-data.js: { id: { name, goal, steps: [[name, dose]] } }
 const ALLOWED = ["https://www.hardtobreakprogram.com", "https://hardtobreakprogram.com"];
@@ -31,18 +33,28 @@ module.exports = async (req, res) => {
   const step = sk && Number.isInteger(body.step) && body.step >= 1 && body.step <= sk.steps.length ? body.step : 1;
 
   const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM;
-  if (!key || !from) return res.status(503).json({ error: "Not configured" });
-  const api = (path, data) => fetch(`https://api.resend.com${path}`, {
-    method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(data),
+  const send = quiz ? process.env.RESEND_QUIZ_SEND === "on" : true; // quiz: save only unless switched on
+  if (!key || (send && !from)) return res.status(503).json({ error: "Not configured" });
+  const api = (path, data, method = "POST") => fetch(`https://api.resend.com${path}`, {
+    method, headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, ...(data === undefined ? {} : { body: JSON.stringify(data) }),
   });
 
   try {
     const contact = { email, unsubscribed: false };
     const segment = quiz ? process.env.RESEND_QUIZ_SEGMENT_ID || process.env.RESEND_SEGMENT_ID : process.env.RESEND_SEGMENT_ID; // quiz leads can get their own list
     if (segment) contact.segments = [{ id: segment }];
+    // quiz contacts are tagged (Resend contact properties h2b_source, h2b_result, h2b_lead_at) so the list can be filtered
+    const props = quiz ? { h2b_source: "quiz", h2b_result: String(body.result), h2b_lead_at: new Date().toISOString() } : null;
+    if (props) contact.properties = props;
     const c = await api("/contacts", contact);
-    if (!c.ok && c.status !== 409) { console.error("resend contact", c.status, (await c.text()).slice(0, 300)); return res.status(502).json({ error: "Could not save" }); }
+    if (c.status === 409 && props) { // already a contact (say, from the waitlist): update the tags and add to the list, never re-subscribe
+      const path = `/contacts/${encodeURIComponent(email)}`;
+      const u = await api(path, { properties: props }, "PATCH");
+      if (!u.ok) console.error("resend update", u.status, (await u.text()).slice(0, 300));
+      if (segment) { const a = await api(`${path}/segments/${segment}`, undefined); if (!a.ok && a.status !== 409) console.error("resend segment", a.status, (await a.text()).slice(0, 300)); }
+    } else if (!c.ok && c.status !== 409) { console.error("resend contact", c.status, (await c.text()).slice(0, 300)); return res.status(502).json({ error: "Could not save" }); }
 
+    if (!send) return res.status(200).json({ ok: true }); // saved to the list, no emails
     const now = Date.now();
     const mails = quiz ? qMails : emails(sk, id, step, ...sk.steps[step - 1]);
     for (const m of mails) {

@@ -20,7 +20,7 @@ let qi = 0, picks = [], key = null;
 const track = (...a) => window.h2b?.track(...a);
 // Emails: the quiz's 3 emails (api/lead.js + api/_quiz.js) need the Resend keys (RESEND_API_KEY, RESEND_FROM) in Vercel.
 // Until they're set, the email step only pretends and the result still shows. Set true once they're back.
-const EMAIL_ON = false;
+const EMAIL_ON = true; // saves the email to Resend; api/lead.js sends nothing unless RESEND_QUIZ_SEND=on
 
 // Questions 1-5 add points to the 4 reasons. Highest total wins; a tie goes to question 3 (what happens when they try).
 const QUESTIONS = [

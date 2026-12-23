@@ -7,7 +7,7 @@ const { RESULTS, KEYS } = require("./api/_quiz.js");
 
 process.env.RESEND_API_KEY = "test"; process.env.RESEND_FROM = "Trainer Josh <josh@example.com>";
 let calls = [];
-global.fetch = async (url, o) => { calls.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 200, text: async () => "" }; };
+global.fetch = async (url, o) => { calls.push({ url, method: o.method, body: o.body ? JSON.parse(o.body) : null }); return { ok: true, status: 200, text: async () => "" }; };
 
 const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
   calls = []; let code, out;
@@ -17,7 +17,28 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
 };
 
 (async () => {
-  // quiz: every result, contact + 3 emails, 2 of them scheduled
+  // quiz, default (emails off): contact saved, no emails, works without RESEND_FROM
+  { const from = process.env.RESEND_FROM; delete process.env.RESEND_FROM;
+    for (const result of KEYS) {
+      const r = await run({ email: "Fan@Example.com", source: "quiz", consent: true, result, picks: [0, 1, 0, 2, 3, 2] });
+      assert.equal(r.code, 200, result);
+      assert.equal(r.calls.length, 1);
+      assert.ok(r.calls[0].url.endsWith("/contacts"));
+      assert.equal(r.calls[0].body.email, "fan@example.com");
+      assert.deepEqual(Object.keys(r.calls[0].body.properties), ["h2b_source", "h2b_result", "h2b_lead_at"]);
+      assert.equal(r.calls[0].body.properties.h2b_result, result);
+    }
+    process.env.RESEND_FROM = from; }
+  // quiz, contact already exists (409): tags updated with PATCH, added to the list, not re-subscribed
+  { const f = global.fetch; let n = 0; process.env.RESEND_QUIZ_SEGMENT_ID = "seg_quiz";
+    global.fetch = async (url, o) => { calls.push({ url, method: o.method, body: o.body ? JSON.parse(o.body) : null }); return n++ === 0 ? { ok: false, status: 409, text: async () => "" } : { ok: true, status: 200, text: async () => "" }; };
+    const r = await run({ email: "a@b.co", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] });
+    global.fetch = f; delete process.env.RESEND_QUIZ_SEGMENT_ID;
+    assert.equal(r.code, 200);
+    assert.deepEqual(r.calls.map((c) => [c.method, c.url.replace("https://api.resend.com", "")]), [["POST", "/contacts"], ["PATCH", "/contacts/a%40b.co"], ["POST", "/contacts/a%40b.co/segments/seg_quiz"]]);
+    assert.ok(!("unsubscribed" in r.calls[1].body)); }
+  // quiz with RESEND_QUIZ_SEND=on: contact + 3 emails, 2 of them scheduled
+  process.env.RESEND_QUIZ_SEND = "on";
   for (const result of KEYS) {
     const r = await run({ email: "Fan@Example.com", source: "quiz", consent: true, result, picks: [0, 1, 0, 2, 3, 2] });
     assert.equal(r.code, 200, result);
@@ -28,6 +49,7 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
     assert.ok(mails[0].text.includes(RESULTS[result]([0, 1, 0, 2, 3, 2]).title));
     for (const m of mails) { assert.ok(m.text.includes("https://www.hardtobreakprogram.com/")); assert.ok(!/undefined|\$\{/.test(m.text), m.subject); }
   }
+  delete process.env.RESEND_QUIZ_SEND;
   // every answer combination builds without gaps
   for (let n = 0; n < 4 ** 6; n++) {
     const picks = [...Array(6)].map((_, i) => Math.floor(n / 4 ** i) % 4);
