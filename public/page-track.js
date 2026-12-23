@@ -1,4 +1,4 @@
-// Sales pages (/, /bonus, /stretch): the visit and each buy click, through track.js (Whop pixel + Meta pixel).
+// Sales pages (/; /bonus and /stretch now redirect to /): the visit and each buy click, through track.js (Whop pixel + Meta pixel).
 // <body data-track="sales_page" data-plan="plan_..."> names the page and its Whop plan, so each page's sales stay separate.
 // Events: view_<track> (+ ViewContent), checkout_<track> (+ InitiateCheckout, $68), video_25/50/75/100 on Josh's video.
 document.addEventListener("DOMContentLoaded", () => {

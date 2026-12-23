@@ -5,20 +5,18 @@ Everything online at **https://www.hardtobreakprogram.com** for Josh Heald's **H
 | Path | What it is | Whop plan |
 |---|---|---|
 | `/` | Main sales page (2 free gifts for the next 30 buyers) | `plan_260bpocwoYkFm` |
-| `/stretch` | Sales page for people coming from the free guide (+ stretch routines, blue) | `plan_QEyMeXVQDgVlu` |
-| `/bonus` | Sales page with the 2 bonuses, linked from the waitlist emails and stories (purple) | `plan_260bpocwoYkFm` |
-| `/guide` | The original free step-by-step guide as it was on Dec 5 (commit 815b5f1): each skill's steps with Back/Next, the PDF, the /stretch offer on the finish screen. No Yes/No, no how-it-works or sales video, no email form. Put back Dec 23 (Ben). api/lead.js still accepts the old guide form but nothing posts to it. | |
+| `/guide` | The original free step-by-step guide as it was on Dec 5 (commit 815b5f1): each skill's steps with Back/Next, the PDF, and on the finish screen the 2 free gifts + "See the program" to `/`. No Yes/No, no how-it-works or sales video, no email form. Put back Dec 23 (Ben). api/lead.js still accepts the old guide form but nothing posts to it. | |
 | `/quiz` | The free "Stuck on a step?" quiz (public/quiz.html, with stuck.css and stuck.js). New link Dec 23. `/free` is the same quiz with no email step (for the email list). | |
 | `/builder`, `/gear`, `/recovery` | Tools embedded in the Whop program (Workout Builder, Recommended Gear, Stretch Routines). Only whop.com may frame them | |
 | `/terms`, `/privacy` | Terms of Use and Privacy Policy | |
 
-Old links still work: `/waitlist` → `/`, `/offer` → `/guide`, `/stuck` → `/quiz`, `hard-to-break.vercel.app` → the domain.
+Old links still work: `/waitlist`, `/stretch`, `/bonus` → `/`, `/offer` → `/guide`, `/stuck` → `/quiz`, `hard-to-break.vercel.app` → the domain.
 
 ## Files
 
 ```
 public/
-  index.html, stretch.html, bonus.html   the three sales pages (same layout; home.css adds the blue/purple versions)
+  index.html                             the one sales page (/stretch and /bonus redirect here since Dec 23)
   styles.css, home.css, app.js           sales page styles, sticky buy bar, scroll reveals, value-stack animation
   vsl.js                                 Josh's video player (sound if allowed, else muted + "Tap for sound"; keyboard: Enter/Space)
   inapp.js                               in-app browser fixes (TikTok/Instagram)

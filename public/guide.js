@@ -94,11 +94,12 @@ function finish(s) {
       </a>
       <div class="offer">
         <h2>Ready for the<em>next skill?</em></h2>
-        <p>The Hard to Break Program is six skills, every step from zero, with your workouts planned out. Get it from this guide and my stretch routines come free:</p>
-        <ul class="ledger blue">
-          <li><i aria-hidden="true"></i><div><b>Stretch routines PDF</b><small>A daily stretch routine and a rest-day stretch routine</small></div><em>Free</em></li>
+        <p>The Hard 2 Break Program is six skills, every step from zero, with your workouts planned out. Join now and you get 2 free gifts:</p>
+        <ul class="ledger">
+          <li><i aria-hidden="true"></i><div><b>Josh's stretch routines</b><small>His daily warm-up and rest-day stretch, with a PDF</small></div><em>Free</em></li>
+          <li><i aria-hidden="true"></i><div><b>A bonus stretching video</b><small>Stretching after training and rest-day mobility</small></div><em>Free</em></li>
         </ul>
-        <a class="cta blue" href="/stretch">See the program</a>
+        <a class="cta" href="/">See the program</a>
         <p class="micro">$68 · One payment · No subscription</p>
       </div>
       <p class="review">Did this guide help you? <a href="${REVIEW}" target="_blank" rel="noopener">Leave me a quick review</a>. It helps more people find it.</p>

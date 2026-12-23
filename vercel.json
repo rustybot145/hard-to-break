@@ -129,6 +129,16 @@
       "permanent": false
     },
     {
+      "source": "/stretch",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/bonus",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/waitlist",
       "destination": "/",
       "permanent": false
