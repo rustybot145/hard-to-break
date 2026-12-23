@@ -63,3 +63,8 @@ Test: `node test-lead.js` (fake Resend, no emails sent).
   - **Quiz events:** quiz_view, quiz_start, quiz_answer (q, a), quiz_complete (result), quiz_email (Lead), quiz_skip_email, quiz_screen_<name> (offer = ViewContent), quiz_proof_video, quiz_see_more, quiz_video_play/10/25/50/75, quiz_offer_shown, checkout_quiz (InitiateCheckout, $68), quiz_to_sales_page.
   - **Sales page events:** view_sales_page (ViewContent), checkout_sales_page (InitiateCheckout), video_25/50/75/100.
   - **UTM and fbclid** are kept for the visit and added to every event. The UTM tags are also added to the Whop checkout links.
+
+## Buyers come off the email list (Whop webhook)
+
+`POST /api/whop` gets Whop's `payment.succeeded` webhook. It checks the signature (WHOP_WEBHOOK_SECRET), then in Resend tags the buyer `h2b_buyer_at` and takes them off the "Hard 2 Break email list" (RESEND_QUIZ_SEGMENT_ID). People who were never in Resend aren't added. Only an exact email match works.
+Setup (once): `zsh scripts/whop-setup.sh` asks for Josh's Whop API key, creates the webhook, puts its secret in Vercel and runs `scripts/whop-backfill.js` (past buyers). Tests: `node test-whop.js`.
