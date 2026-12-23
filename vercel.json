@@ -135,14 +135,14 @@
     },
     {
       "source": "/stuck",
-      "destination": "/guide",
+      "destination": "/quiz",
       "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/free",
-      "destination": "/guide"
+      "destination": "/quiz"
     }
   ]
 }

@@ -1,4 +1,4 @@
-// First-party funnel tracking for /stuck, /guide and the sales pages (/, /stretch, /bonus). Live site only. Sends small events to /api/t (same site, no third parties).
+// First-party funnel tracking for /quiz, /free, /guide and the sales pages (/, /stretch, /bonus). Live site only. Sends small events to /api/t (same site, no third parties).
 // Who: a random visitor id (localStorage) and a per-tab session id. No names, no raw emails.
 // Where from: first-touch and latest-touch source (utm_*, referrer host, ad click ids).
 // What: page views, steps (window.hlTrack), checkout clicks, how far they scrolled and where they left.

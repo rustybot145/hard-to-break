@@ -7,11 +7,12 @@ Everything online at **https://www.hardtobreakprogram.com** for Josh Heald's **H
 | `/` | Main sales page (2 free gifts for the next 30 buyers) | `plan_260bpocwoYkFm` |
 | `/stretch` | Sales page for people coming from the free guide (+ stretch routines, blue) | `plan_QEyMeXVQDgVlu` |
 | `/bonus` | Sales page with the 2 bonuses, linked from the waitlist emails and stories (purple) | `plan_260bpocwoYkFm` |
-| `/guide` | The free product: the "Stuck on a step?" quiz (public/guide.html, with stuck.css and stuck.js). ManyChat sends people here. The old step-by-step guide page was replaced on Dec 22; it is in git history. | |
+| `/guide` | The original free step-by-step guide (public/guide.html, guide.js, guide.css, guide-data.js, clips/g-*). Put back on Dec 23 (Ben). Its email form saves the contact to the Hard 2 Break email list (h2b_source=guide, h2b_skill) and sends one workout email now, nothing scheduled. | |
+| `/quiz` | The free "Stuck on a step?" quiz (public/quiz.html, with stuck.css and stuck.js). New link Dec 23. `/free` is the same quiz with no email step (for the email list). | |
 | `/builder`, `/gear`, `/recovery` | Tools embedded in the Whop program (Workout Builder, Recommended Gear, Stretch Routines). Only whop.com may frame them | |
 | `/terms`, `/privacy` | Terms of Use and Privacy Policy | |
 
-Old links still work: `/waitlist` → `/`, `/offer` → `/guide`, `/stuck` → `/guide`, `hard-to-break.vercel.app` → the domain.
+Old links still work: `/waitlist` → `/`, `/offer` → `/guide`, `/stuck` → `/quiz`, `hard-to-break.vercel.app` → the domain.
 
 ## Files
 
@@ -22,9 +23,10 @@ public/
   vsl.js                                 Josh's video player (sound if allowed, else muted + "Tap for sound"; keyboard: Enter/Space)
   inapp.js                               in-app browser fixes (TikTok/Instagram)
   whop-pixel.js, page-track.js           Whop pixel + each sales page's own view/checkout events
-  guide.html, stuck.css, stuck.js        the free quiz (served at /guide)
+  guide.html, guide.js, guide.css, guide-data.js   the free guide (/guide); pdf.mjs rebuilds its PDFs
+  quiz.html, stuck.css, stuck.js        the free quiz (/quiz, and /free with no email step)
   track.js, t.js                         pixel/event helper (window.h2b) and first-party tracking (/api/t)
-  pdf/                                   the old free guide's PDFs, kept only because emails already sent link to them
+  pdf/                                   the free guide's PDFs
   builder.*, gear.*, recovery.*          Whop tools
   clips/                                 demo clips for the Whop tools (m*- lessons, dw-/r- stretch)
   media/                                 logo (logo-sm.png for the quiz bar), icon, sales video, Michael's video + captions (.vtt), Ben's clip
@@ -48,14 +50,14 @@ Checked with axe-core (WCAG 2.1 AA + best practice) at phone and laptop sizes on
 - Nothing ships in Josh's name without his OK. Refund line stays "All sales are final". No fake urgency or reference prices (agreement §9).
 - Don't call anything "AI" unless it calls a model (the Workout Builder doesn't).
 
-## Free quiz: "Stuck on a step?" (/guide)
+## Free quiz: "Stuck on a step?" (/quiz)
 6 broad questions → email (or skip) → why you're stuck + workout + 3 next steps → live landing page.
 Emails: `POST /api/lead {email, source: "quiz", consent, result, picks}` saves the contact to the Resend "Hard 2 Break email list", tagged h2b_source/h2b_result/h2b_lead_at. **No emails are sent** (Ben, Dec 22) unless `RESEND_QUIZ_SEND=on` and `RESEND_FROM` are set; then the 3 emails in `api/_quiz.js` go out. Result titles must match `public/stuck.js`, and `node test-lead.js` checks this.
 Env (Vercel): `RESEND_API_KEY`, `RESEND_QUIZ_SEGMENT_ID` (set).
 Test: `node test-lead.js` (fake Resend, no emails sent).
 
 ### Quiz offer, video results and tracking (Dec 22)
-- **The quiz (/guide) ends like Wyatt's Hockey IQ test.**
+- **The quiz (/quiz) ends like Wyatt's Hockey IQ test.**
   - The last screen is "There are 2 ways to fix it":
     - 1. Build your own plan (dimmed).
     - 2. Use Josh's proven structure (lit up): its benefits, 🎁 Free gift #1 Stretch routines, 🎁 Free gift #2 Bonus video module, Ben's muscle-up clip and quote, and Michael's quote.

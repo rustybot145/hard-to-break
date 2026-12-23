@@ -197,7 +197,7 @@ function score() {
   const first = Object.keys(QUESTIONS[TIE].a[picks[TIE]][1])[0];
   key = Object.keys(t).reduce((best, k) => (t[k] > t[best] || (t[k] === t[best] && k === first) ? k : best), first);
   try { localStorage.setItem("h2b-stuck", JSON.stringify({ key, picks, at: Date.now() })); } catch {}
-  track("quiz_complete", { result: key, version: NO_EMAIL ? "free" : "guide" });
+  track("quiz_complete", { result: key, version: NO_EMAIL ? "free" : "quiz" });
   fill();
   show(NO_EMAIL ? "result" : "save");
 }
@@ -274,7 +274,7 @@ const closeM = () => { mv.pause(); if (md.open) md.close(); };
 md.addEventListener("click", (e) => { if (e.target === md || e.target.closest("[data-close]")) closeM(); });
 md.addEventListener("close", () => mv.pause());
 
-// Local preview only: /guide#bridge, #fix or #result jumps to that screen with sample answers.
+// Local preview only: /quiz#bridge, #fix or #result jumps to that screen with sample answers.
 const jump = location.hash.slice(1);
 if (!LIVE && ["result", "bridge", "fix"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
-else { track("quiz_view", { version: NO_EMAIL ? "free" : "guide" }); show("intro"); }
+else { track("quiz_view", { version: NO_EMAIL ? "free" : "quiz" }); show("intro"); }

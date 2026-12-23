@@ -1,4 +1,4 @@
-// Emails for the free "Stuck on a step?" quiz (/stuck). Used by api/lead.js when source = "quiz".
+// Emails for the free "Stuck on a step?" quiz (/quiz). Used by api/lead.js when source = "quiz".
 // The quiz's answers come in as picks (6 numbers, 0-3) and result (jump | testing | body | plan).
 // Same result copy as public/stuck.js: change one, change the other (test-quiz-emails.js checks the titles match).
 // 3 plain-text emails from Josh, no price (the landing page does that):

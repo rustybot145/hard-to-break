@@ -61,8 +61,18 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
   // bad quiz input
   for (const bad of [{ result: "nope", picks: [0, 0, 0, 0, 0, 0] }, { result: "jump", picks: [0, 0, 0] }, { result: "jump", picks: [0, 0, 0, 0, 0, 9] }, { result: "jump" }])
     assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, ...bad })).code, 400);
-  // the old free guide's form is gone
-  assert.equal((await run({ email: "a@b.co", skill: "handstand", step: 4 })).code, 400);
+  // the free guide (/guide): saved to the list as h2b_source=guide, one workout email now, nothing scheduled
+  { const g = await run({ email: "a@b.co", skill: "handstand", step: 4 });
+    assert.equal(g.code, 200);
+    assert.equal(g.calls.length, 2);
+    assert.deepEqual(g.calls[0].body.properties.h2b_source, "guide"); assert.equal(g.calls[0].body.properties.h2b_skill, "handstand");
+    assert.ok(g.calls[1].url.endsWith("/emails")); assert.equal(g.calls[1].body.scheduled_at, undefined);
+    assert.match(g.calls[1].body.text, /guide#handstand\/4/); assert.match(g.calls[1].body.text, /pdf\/hard-2-break-handstand\.pdf/);
+    assert.equal((await run({ email: "a@b.co", skill: "nope", step: 1 })).code, 400);
+    assert.equal((await run({ email: "a@b.co", skill: "__proto__", step: 1 })).code, 400);
+    const from = process.env.RESEND_FROM; delete process.env.RESEND_FROM;
+    assert.equal((await run({ email: "a@b.co", skill: "handstand", step: 1 })).code, 503);
+    process.env.RESEND_FROM = from; }
   // other checks
   assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] }, "https://evil.example")).code, 403);
   assert.equal((await run({ email: "nope", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] })).code, 400);
