@@ -338,3 +338,18 @@ img.avatar { width: 56px; height: 56px; object-fit: cover; border: 2px solid var
 .part .steps-list li { font-size: 1.06rem; font-weight: 400; }
 .part.today .steps-list li:first-child { font-weight: 400; }
 .part .steps-list li::before { background: var(--y); color: var(--on-y); }
+
+/* v21: the lit-up option reads as plain sentences; 2 gifts; Michael's video */
+#fix .choice.yes ul { gap: 10px; }
+#fix .choice.yes li { font-weight: 600; font-size: 1.1rem; }
+.gifts { display: grid; gap: 8px; margin-top: 16px; }
+.gift { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(255, 209, 102, .6);
+  background: rgba(255, 209, 102, .09); font: 600 1.06rem/1.35 var(--body); color: #ffd166; }
+.gift span { font-size: 1.3rem; line-height: 1; flex: none; }
+.watch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--y); background: rgba(245, 200, 66, .12); color: var(--y); font: 600 1rem var(--body); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.watch .play { width: 0; height: 0; border-left: 11px solid var(--y); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.mvid { width: min(420px, calc(100vw - 24px)); max-height: calc(100svh - 24px); margin: auto; padding: 44px 12px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); color: var(--ink); }
+.mvid::backdrop { background: rgba(0, 0, 0, .8); }
+.mvid video { display: block; width: 100%; max-height: calc(100svh - 100px); border-radius: 12px; background: #000; }
+.mvid .x { position: absolute; right: 6px; top: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); font-size: 30px; cursor: pointer; }

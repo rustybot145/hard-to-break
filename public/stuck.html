@@ -9,7 +9,7 @@
 <meta name="description" content="Take this quiz and figure out exactly why you're stuck and how to get past it. A free 60-second quiz from Trainer Josh.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stuck.css?v=20">
+<link rel="stylesheet" href="stuck.css?v=21">
 <script src="track.js?v=1"></script>
 </head>
 <body>
@@ -84,14 +84,16 @@
 <ul><li>Guess every step</li><li>Guess when to move up</li><li>Get stuck again, or get hurt</li></ul></div>
 <div class="choice yes"><span class="badge">The fast way</span><b>2. Use Josh's proven structure</b>
 <ul>
-<li><strong>Every step is laid out.</strong> What to do, how much, how often and when to move up.</li>
-<li><strong>Built by someone who's done it.</strong> Josh has unlocked the skills you're working on.</li>
-<li><strong>6 skills, every step from zero.</strong> Handstand, muscle-up, front lever, planche and more.</li>
-<li><strong>Ask Josh questions any time.</strong> You're never stuck alone.</li>
-<li><strong>Pay once.</strong> No subscription.</li>
-<li class="gift"><strong>Free gift #1: Stretch routines.</strong> Josh's daily warm-up and rest-day stretch, with a PDF.</li>
-<li class="gift"><strong>Free gift #2: Bonus video module.</strong> Stretching after training and rest-day mobility.</li>
+<li>Every step is laid out for you.</li>
+<li>Made by Josh, who has unlocked these skills.</li>
+<li>6 skills, every step from zero.</li>
+<li>Ask Josh any question, any time.</li>
+<li>Pay once. No subscription.</li>
 </ul>
+<div class="gifts">
+<p class="gift"><span aria-hidden="true">🎁</span>Free gift: Josh's stretch routines</p>
+<p class="gift"><span aria-hidden="true">🎁</span>Free gift: a bonus stretching video</p>
+</div>
 <figure class="proof vid">
 <div class="clip"><video data-proof src="media/proof-muscleup.mp4?v=1" poster="media/proof-muscleup.jpg?v=1" muted playsinline webkit-playsinline loop preload="none" aria-label="Ben doing a muscle-up"></video></div>
 <div><p>After only 2 weeks of using the program, I fully unlocked the muscle-up. Insane.</p>
@@ -100,14 +102,19 @@
 <figure class="proof">
 <p>I'm pretty surprised at how quickly I unlocked my calisthenic movements. I got the handstand down, I can straddle planche, I can front lever.</p>
 <figcaption><img class="avatar" src="media/michael.jpg?v=1" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>Michael</b> · Hard 2 Break member</span></figcaption>
+<button class="watch" type="button" id="m-watch" hidden><span class="play" aria-hidden="true"></span>Watch Michael's video</button>
 </figure>
+<dialog class="mvid" id="m-dialog" aria-label="Michael's video">
+<button class="x" type="button" data-close aria-label="Close">&times;</button>
+<video id="m-video" data-src="media/michael-testimonial.mp4?v=1" playsinline webkit-playsinline controls preload="none"></video>
+</dialog>
 </div>
-<p class="hook">Every step of every skill, in one place. <em>Want to see what's inside?</em></p>
+<p class="hook">Josh shows you everything inside in a short video. <em>Want to see it?</em></p>
 <a class="cta glow" id="to-program" href="https://www.hardtobreakprogram.com/">Show me Josh's structure →</a>
 <p class="meta">Look inside first. Decide after.</p>
 </section>
 </main>
 <noscript><p class="noscript">This quiz needs JavaScript to run.</p></noscript>
 <script src="inapp.js?v=3"></script>
-<script type="module" src="stuck.js?v=11"></script>
+<script type="module" src="stuck.js?v=12"></script>
 </body></html>

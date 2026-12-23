@@ -255,6 +255,21 @@ proofs.forEach((v) => {
 if (!LIVE) el("to-program").href = "/"; // local preview: the local landing page (with the gifts), not the live one
 el("to-program").addEventListener("click", () => track("quiz_to_sales_page", { result: key }));
 
+// Michael's video: "Watch Michael's video" under his quote opens it in a popup. It stays hidden until his video is
+// saved as media/michael-testimonial.mp4 and this is set to true. (Local preview: ?michael shows it with a stand-in.)
+const MICHAEL_VIDEO = false;
+const mw = el("m-watch"), md = el("m-dialog"), mv = el("m-video");
+if (!LIVE && /[?&]michael\b/.test(location.search)) mv.dataset.src = "media/proof-muscleup.mp4?v=1";
+if (MICHAEL_VIDEO || mv.dataset.src.startsWith("media/proof")) mw.hidden = false;
+mw.addEventListener("click", () => {
+  if (!mv.src) mv.src = mv.dataset.src;
+  md.showModal(); mv.play().catch(() => {});
+  track("quiz_michael_video");
+});
+const closeM = () => { mv.pause(); if (md.open) md.close(); };
+md.addEventListener("click", (e) => { if (e.target === md || e.target.closest("[data-close]")) closeM(); });
+md.addEventListener("close", () => mv.pause());
+
 // Local preview only: /stuck#bridge, #fix, #built or #result jumps to that screen with sample answers.
 const jump = location.hash.slice(1);
 if (!LIVE && ["result", "bridge", "fix"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
