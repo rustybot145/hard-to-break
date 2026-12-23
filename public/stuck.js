@@ -6,7 +6,7 @@
 // 6 questions -> email -> result: your problem, why you're stuck, what you can do today (a workout)
 // -> "But what can I do in the future?" -> stop guessing, follow a structure, every step needs its own -> "Where do I
 // get one?" -> 2 choices (build it yourself or get it from someone who's done it) -> "Who built it?" -> Josh + real
-// results (Michael, Ben's muscle-up and front lever clips) -> the offer, in the quiz: problem -> fix -> Hard 2 Break, Josh's
+// results (Ben's muscle-up clip, Michael) -> the offer, in the quiz: problem -> fix -> Hard 2 Break, Josh's
 // video, then the price, the 2 waitlist bonuses and the Whop checkout at his call to action.
 // Every screen ends on an open question, and the button is the answer.
 // The 4 reasons are coaching calls from the answers, not scores. ALL COPY IS A DRAFT IN JOSH'S NAME (needs his OK).
