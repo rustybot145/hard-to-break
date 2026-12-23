@@ -42,6 +42,7 @@
     log.push({ t: Date.now(), name, standard: standard || null, data: d });
     if (DEBUG) console.info("[track]", name, standard ? "(Meta " + standard + ")" : "", d);
     if (!LIVE) return;
+    try { window.hlTrack && hlTrack("step", Object.assign({ name }, d)); } catch {} // first-party funnel log (t.js -> /api/t)
     try { window.whop && whop.track(name, d); if (standard && WHOP_STD[standard]) whop.track(WHOP_STD[standard], d); } catch {}
     if (META) try {
       if (standard) fbq("track", standard, d, { eventID: name + "-" + Date.now() });

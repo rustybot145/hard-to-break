@@ -18,6 +18,9 @@ let qi = 0, picks = [], key = null;
 // Tracking (track.js: Whop pixel + Meta pixel, live site only; logged to the console here). Every screen, every answer,
 // the email, the video and the buy click, so the drop-off at each step shows up.
 const track = (...a) => window.h2b?.track(...a);
+// Emails: the quiz's 3 emails (api/lead.js + api/_quiz.js) need the Resend keys (RESEND_API_KEY, RESEND_FROM) in Vercel.
+// Until they're set, the email step only pretends and the result still shows. Set true once they're back.
+const EMAIL_ON = false;
 
 // Questions 1-5 add points to the 4 reasons. Highest total wins; a tie goes to question 3 (what happens when they try).
 const QUESTIONS = [
@@ -221,7 +224,7 @@ el("save-form").addEventListener("submit", async (e) => {
   if (!el("consent").checked) { msg.textContent = "Tick the box so I can email you. Or skip for now."; return; }
   button.disabled = true; msg.textContent = "Saving…";
   try {
-    if (LIVE) {
+    if (LIVE && EMAIL_ON) {
       const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, source: "quiz", consent: true, result: key, picks, company: form.company.value }) });
       if (!res.ok) throw new Error(res.status);
