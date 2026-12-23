@@ -66,3 +66,31 @@
 .stack .spots .dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #ff4d3d; animation: spots-pulse 1.8s ease-out infinite; }
 @keyframes spots-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 61, .6); } 70% { box-shadow: 0 0 0 10px rgba(255, 77, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 61, 0); } }
 @media (prefers-reduced-motion: reduce) { .stack .spots .dot { animation: none; } }
+
+/* v11: the 2 gifts promoted like Wyatt's first-group bonus: spots line under the top button, a gift card, gifts in every button */
+.buy .spots { justify-content: center; margin: 12px auto 0; padding: 0; background: none; font-size: 1rem; text-align: center; }
+.spots { display: flex; align-items: center; gap: 10px; font: 600 1rem/1.3 var(--body); color: var(--ink); }
+.spots b { color: #ff8a7a; font-weight: 700; }
+.spots .dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #ff4d3d; animation: spots-pulse 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .spots .dot { animation: none; } }
+.gift-card { position: relative; max-width: 440px; margin: 30px auto 6px; padding: 28px 20px 20px; border: 2px solid #904bff; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(144, 75, 255, .22), rgba(144, 75, 255, .05)); box-shadow: 0 16px 40px rgba(144, 75, 255, .22); }
+.gift-card .tag { position: absolute; top: -14px; left: 18px; padding: 6px 12px; border-radius: 999px; background: #904bff; color: #fff;
+  font: 700 .82rem/1 var(--label); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(144, 75, 255, .45); }
+.gift-card h2 { margin: 2px 0 14px; font-size: clamp(1.7rem, 7.4vw, 2.2rem); }
+.gift-card h2 em { display: block; color: #cdb4ff; font-style: normal; }
+.gift-card ul { list-style: none; display: grid; gap: 12px; }
+.gift-card li { position: relative; padding-left: 32px; font-size: 1.04rem; line-height: 1.45; }
+.gift-card li b { color: #fff; font-weight: 600; }
+.gift-card li::before { content: ""; position: absolute; left: 2px; top: .25em; width: 20px; height: 20px; border-radius: 50%; background: #904bff; }
+.gift-card li::after { content: ""; position: absolute; left: 9px; top: calc(.25em + 4px); width: 5px; height: 9px; border: solid #fff; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.gift-note { margin-top: 16px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 77, 61, .12); color: #ff9d90; font-weight: 600; font-size: .98rem; }
+.final-urgency { max-width: 440px; margin: 14px auto 0; font-size: 1.05rem; line-height: 1.5; text-align: center; }
+.final-urgency b { color: #ff8a7a; }
+.ledger.bonus.purple li { padding: 11px 0; }
+.buy .spots { display: block; text-wrap: balance; }
+.buy .spots .dot { display: inline-block; margin-right: 8px; vertical-align: 1px; }
+@media (max-width: 360px) { .cta, .sticky { font-size: 1.08rem; gap: 8px; padding-left: 14px; padding-right: 14px; } .cta span, .sticky span { font-size: 1.25em; } }
+.cta, .sticky { white-space: nowrap; }
+.stack-cta { font-size: clamp(1rem, 4.6vw, 1.35rem); gap: 10px; padding-left: 14px; padding-right: 14px; }
+.stack-cta span { font-size: 1.3em; padding-left: 10px; }
