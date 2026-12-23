@@ -1,5 +1,5 @@
 // In-app browsers that won't play video inside the page (TikTok on iPhone and similar) throw every play() into a fullscreen
-// player. window.H2B_NOINLINE tells vsl.js and guide.js to never start a video on their own there, only on a tap.
+// player. window.H2B_NOINLINE tells vsl.js and stuck.js to never start a video on their own there, only on a tap.
 // It's set from the user agent (iPhone in-app browsers other than Instagram/Facebook, plus TikTok anywhere) and, as a
 // safety net, the moment any video goes fullscreen without being tapped: that one is closed and the page switches over.
 (() => {

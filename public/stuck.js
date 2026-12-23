@@ -148,6 +148,7 @@ function show(name) {
   const next = el(name), prev = current && el(current);
   const swap = () => {
     for (const s of SCREENS) { el(s).hidden = s !== name; el(s).classList.remove("leave"); }
+    el("page-h1").hidden = name === "intro"; // the intro has its own h1; other screens get this one for screen readers
     enter(next);
     window.scrollTo(0, 0);
     const h = next.querySelector("h1,h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -270,7 +271,7 @@ const closeM = () => { mv.pause(); if (md.open) md.close(); };
 md.addEventListener("click", (e) => { if (e.target === md || e.target.closest("[data-close]")) closeM(); });
 md.addEventListener("close", () => mv.pause());
 
-// Local preview only: /guide#bridge, #fix, #built or #result jumps to that screen with sample answers.
+// Local preview only: /guide#bridge, #fix or #result jumps to that screen with sample answers.
 const jump = location.hash.slice(1);
 if (!LIVE && ["result", "bridge", "fix"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
 else { track("quiz_view"); show("intro"); }

@@ -4,7 +4,7 @@ Everything online at **https://www.hardtobreakprogram.com** for Josh Heald's **H
 
 | Path | What it is | Whop plan |
 |---|---|---|
-| `/` | Main sales page | `plan_G1ImiXXj5pKK3` |
+| `/` | Main sales page (2 free gifts for the next 30 buyers) | `plan_260bpocwoYkFm` |
 | `/stretch` | Sales page for people coming from the free guide (+ stretch routines, blue) | `plan_QEyMeXVQDgVlu` |
 | `/bonus` | Sales page with the 2 bonuses, linked from the waitlist emails and stories (purple) | `plan_260bpocwoYkFm` |
 | `/guide` | The free product: the "Stuck on a step?" quiz (public/guide.html, with stuck.css and stuck.js). ManyChat sends people here. The old step-by-step guide page was replaced on Dec 22; it is in git history. | |
@@ -22,36 +22,40 @@ public/
   vsl.js                                 Josh's video player (sound if allowed, else muted + "Tap for sound"; keyboard: Enter/Space)
   inapp.js                               in-app browser fixes (TikTok/Instagram)
   whop-pixel.js, page-track.js           Whop pixel + each sales page's own view/checkout events
-  guide.html/.js/.css, guide-data.js     free guide
-  pdf/                                   free guide PDFs, one per skill (built by pdf.mjs)
+  guide.html, stuck.css, stuck.js        the free quiz (served at /guide)
+  track.js, t.js                         pixel/event helper (window.h2b) and first-party tracking (/api/t)
+  pdf/                                   the old free guide's PDFs, kept only because emails already sent link to them
   builder.*, gear.*, recovery.*          Whop tools
-  clips/                                 demo clips (m*- lessons, g-* free guide from reels, dw-/r- stretch)
-  media/                                 logo, icon, sales video (promo.mp4, no price)
-pdf.mjs        rebuilds public/pdf/ from guide-data.js with headless Chrome. Run `node pdf.mjs` after any guide-data.js edit
+  clips/                                 demo clips for the Whop tools (m*- lessons, dw-/r- stretch)
+  media/                                 logo (logo-sm.png for the quiz bar), icon, sales video, Michael's video + captions (.vtt), Ben's clip
 serve.py       local preview with byte ranges and clean URLs: python3 serve.py 4350
-vercel.json    clean URLs, redirects, strict CSP + security headers; t.whop.tw allowed for the pixel
+vercel.json    clean URLs, redirects, strict CSP + security headers; media/clips/gear/recovery/pdf cached 1 week
+api/           lead.js (quiz -> Resend list), whop.js (buyers off the list), t.js + events.js (tracking), _quiz.js, _store.js
+scripts/       whop-setup.sh (one-time webhook setup), whop-backfill.js (past buyers)
+test-lead.js, test-whop.js   run with node, no network
 ```
 
-No build step, no server code and no dependencies. Plain HTML, CSS and JS.
+No build step and no dependencies. Plain HTML, CSS and JS, plus small Vercel functions in api/.
+Media is cached for a week: when you replace a file in media/ or clips/, bump its `?v=` in the HTML (or give it a new name).
+Secrets live only in Vercel env vars and the Mac Keychain (resend-api-key, whop-api-key-josh), never in this repo.
 
 ## Accessibility
-Checked with axe-core (WCAG 2.2 AA) at phone and laptop sizes, including the guide finish screen and builder questions. Keep it that way:
+Checked with axe-core (WCAG 2.1 AA + best practice) at phone and laptop sizes on every sales page, the legal pages and every quiz screen (Dec 22: clean). Michael's video has captions (media/michael-testimonial.vtt); Josh's sales video has captions burned in. Every page links to Terms and Privacy; Terms has an accessibility contact. Keep it that way:
 - White text on a colored button needs 4.5:1 contrast (the blue is `#106dff`, the purple `#904bff` for that reason).
 - One `h1` per screen, every control reachable by keyboard with a visible `:focus-visible` ring, motion off under `prefers-reduced-motion`.
 
 ## Rules
 - Nothing ships in Josh's name without his OK. Refund line stays "All sales are final". No fake urgency or reference prices (agreement §9).
-- The free guide uses only his public Instagram content, never the paid lessons.
 - Don't call anything "AI" unless it calls a model (the Workout Builder doesn't).
 
 ## Free quiz: "Stuck on a step?" (/guide)
 6 broad questions → email (or skip) → why you're stuck + workout + 3 next steps → live landing page.
-Emails: `POST /api/lead {email, source: "quiz", result, picks}` saves the Resend contact and sends 3 plain-text emails (now, +1 day, +2 days). The copy is in `api/_quiz.js`. Result titles must match `public/stuck.js`, and `node test-lead.js` checks this.
-Env (Vercel): `RESEND_API_KEY`, `RESEND_FROM` (both needed; the API returns 503 without them), optional `RESEND_QUIZ_SEGMENT_ID` (quiz leads list, falls back to `RESEND_SEGMENT_ID`).
+Emails: `POST /api/lead {email, source: "quiz", consent, result, picks}` saves the contact to the Resend "Hard 2 Break email list", tagged h2b_source/h2b_result/h2b_lead_at. **No emails are sent** (Ben, Dec 22) unless `RESEND_QUIZ_SEND=on` and `RESEND_FROM` are set; then the 3 emails in `api/_quiz.js` go out. Result titles must match `public/stuck.js`, and `node test-lead.js` checks this.
+Env (Vercel): `RESEND_API_KEY`, `RESEND_QUIZ_SEGMENT_ID` (set).
 Test: `node test-lead.js` (fake Resend, no emails sent).
 
 ### Quiz offer, video results and tracking (Dec 22)
-- **/stuck ends like Wyatt's Hockey IQ test.**
+- **The quiz (/guide) ends like Wyatt's Hockey IQ test.**
   - The last screen is "There are 2 ways to fix it":
     - 1. Build your own plan (dimmed).
     - 2. Use Josh's proven structure (lit up): its benefits, 🎁 Free gift #1 Stretch routines, 🎁 Free gift #2 Bonus video module, Ben's muscle-up clip and quote, and Michael's quote.

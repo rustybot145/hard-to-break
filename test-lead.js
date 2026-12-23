@@ -1,5 +1,5 @@
 // node test-lead.js: runs api/lead.js against a fake Resend (no network, no emails sent).
-// Checks the guide and quiz paths, bad input, and that the quiz email titles match the quiz page (public/stuck.js).
+// Checks the quiz path (save only, and with emails switched on), bad input, and that the quiz email titles match the quiz page (public/stuck.js).
 const assert = require("assert");
 const fs = require("fs");
 const handler = require("./api/lead.js");
@@ -61,9 +61,8 @@ const run = async (body, origin = "https://www.hardtobreakprogram.com") => {
   // bad quiz input
   for (const bad of [{ result: "nope", picks: [0, 0, 0, 0, 0, 0] }, { result: "jump", picks: [0, 0, 0] }, { result: "jump", picks: [0, 0, 0, 0, 0, 9] }, { result: "jump" }])
     assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, ...bad })).code, 400);
-  // guide path still works
-  const g = await run({ email: "a@b.co", skill: "handstand", step: 4 });
-  assert.equal(g.code, 200); assert.equal(g.calls.length, 4); assert.match(g.calls[1].body.subject, /handstand/);
+  // the old free guide's form is gone
+  assert.equal((await run({ email: "a@b.co", skill: "handstand", step: 4 })).code, 400);
   // other checks
   assert.equal((await run({ email: "a@b.co", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] }, "https://evil.example")).code, 403);
   assert.equal((await run({ email: "nope", source: "quiz", consent: true, result: "jump", picks: [0, 0, 0, 0, 0, 0] })).code, 400);
