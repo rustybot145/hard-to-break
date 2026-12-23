@@ -230,3 +230,4 @@ h2 { font-size: clamp(1.7rem, 6.6vw, 2.2rem); }
 #built > .cta { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 8px 24px var(--y-glow), 0 0 0 12px var(--bg); }
 #built .ticks { grid-template-columns: 1fr 1fr; column-gap: 12px; }
 #built .ticks.solo { grid-template-columns: 1fr; margin-top: 10px; }
+img.avatar { width: 56px; height: 56px; object-fit: cover; border: 2px solid var(--y); background: var(--bg-2); }
