@@ -119,6 +119,7 @@ function preparePdf(s) {
 }
 app.addEventListener("click", (e) => {
   const link = e.target.closest(".pdf");
+  if (link) track("pdf", { skill: (location.hash.slice(1).split("/")[0] || "").slice(0, 30) });
   if (!link || !pdfCopy || !link.href.endsWith(pdfCopy.name)) return;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(pdfCopy.b);
@@ -127,6 +128,7 @@ app.addEventListener("click", (e) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
 
+const track = (name, props) => { try { window.hlTrack && window.hlTrack(name, props); } catch {} }; // public/t.js (live site only)
 function route() {
   const [id, raw] = location.hash.slice(1).split("/");
   const s = SKILLS.find((x) => x.id === id);
@@ -138,6 +140,7 @@ function route() {
     const i = Math.min(Math.max(parseInt(raw, 10) || 0, 0), n + 1);
     document.title = `${s.name} · Hard 2 Break`;
     if (i === 0) intro(s); else if (i > n) finish(s); else step(s, i);
+    track("step", { name: i === 0 ? "intro" : i > n ? "finish" : "s" + i, skill: s.id });
   }
   scrollTo(0, 0);
   // Safari ignores the muted attribute on videos added through innerHTML, so set the property and retry once it can play
