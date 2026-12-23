@@ -294,3 +294,41 @@ img.avatar { width: 56px; height: 56px; object-fit: cover; border: 2px solid var
   .price { flex-direction: column; align-items: flex-start; gap: 10px; }
   .price span:last-child { display: flex; align-items: baseline; gap: 4px; }
 }
+
+/* ---------- v18: "There are 2 ways" as the last screen, Wyatt's layout in Josh's yellow ---------- */
+#fix .choice.no { opacity: .72; transform: scale(.97); transform-origin: top center; }
+#fix .choice.yes { position: relative; margin-top: 22px; padding: 26px 18px 18px; border: 2px solid var(--y);
+  background: linear-gradient(180deg, rgba(245, 200, 66, .16), rgba(245, 200, 66, .04)); box-shadow: 0 14px 40px rgba(245, 200, 66, .18); }
+#fix .choice.yes b { font-size: 1.4rem; margin-bottom: 12px; }
+#fix .choice.yes ul { gap: 12px; }
+#fix .choice.yes li { line-height: 1.4; color: var(--ink); }
+#fix .choice.yes li strong { display: block; color: #fff; }
+.badge { position: absolute; top: -13px; left: 16px; padding: 6px 11px; border-radius: 999px; background: var(--y); color: var(--on-y);
+  font: 700 .85rem/1 var(--label); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 16px var(--y-glow); }
+/* the 2 gifts */
+#fix .choice.yes li.gift { margin-top: 2px; padding: 12px 12px 12px 44px; border-radius: 12px; border: 1px dashed rgba(255, 209, 102, .55); background: rgba(255, 209, 102, .08); }
+#fix .choice.yes li.gift::before { content: "🎁"; left: 12px; top: 11px; font-size: 1.15rem; }
+#fix .choice.yes li.gift strong { color: #ffd166; }
+#fix .choice.yes li.gift + li.gift { margin-top: -4px; }
+/* proof inside the card */
+.proof { position: relative; margin: 18px 0 0; padding: 18px 18px 16px; border-radius: 14px; border-left: 4px solid var(--y); background: rgba(255, 255, 255, .06); }
+.proof p { font: 600 1.08rem/1.45 var(--body); font-style: italic; color: #fff; }
+.proof p::before { content: "\201C"; } .proof p::after { content: "\201D"; }
+.proof figcaption { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .92rem; color: var(--mute); }
+.proof figcaption b { color: var(--y); font-weight: 600; }
+.proof img.avatar { width: 40px; height: 40px; }
+.proof.vid { display: grid; grid-template-columns: 34% 1fr; gap: 14px; align-items: center; }
+.proof.vid .clip { border-radius: 10px; }
+#fix .hook { margin-top: 28px; font: 600 1.2rem/1.4 var(--body); color: var(--ink); text-wrap: balance; }
+#fix .hook em { font-style: normal; color: var(--y); }
+#fix .hook + .cta { margin-top: 14px; }
+#fix > .cta { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 2; }
+.cta.glow { box-shadow: 0 0 0 0 rgba(245, 200, 66, .6), 0 14px 34px var(--y-glow), 0 0 0 12px var(--bg); animation: glow 2.4s ease-in-out 1s infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 10px rgba(245, 200, 66, 0), 0 14px 34px var(--y-glow), 0 0 0 12px var(--bg); } }
+#fix .meta { margin-top: 12px; }
+#fix.enter .proof { animation: quote-in .7s var(--ease) .9s both; }
+@keyframes quote-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cta.glow, #fix.enter .proof { animation: none; } }
+@media (max-height: 700px) { #fix .choice.yes { padding: 22px 14px 14px; } #fix .choice.yes ul { gap: 8px; } .proof { padding: 14px; } .proof p { font-size: 1rem; } }
+#fix .proof figcaption b { display: inline; margin: 0; font: 600 .95rem/1.3 var(--body); text-transform: none; color: var(--y); }
+#fix .proof figcaption span { line-height: 1.35; }

@@ -51,7 +51,12 @@ Env (Vercel): `RESEND_API_KEY`, `RESEND_FROM` (both needed; the API returns 503 
 Test: `node test-lead.js` (fake Resend, no emails sent).
 
 ### Quiz offer, video results and tracking (Dec 22)
-- **/stuck now ends in its own checkout.** After "I already built it for you", the "Real results" section holds Ben's muscle-up clip and Michael's quote. "Show me the proven plan" then opens the offer screen. It shows their problem → the fix (a structure) → Hard 2 Break, then Josh's video (promo.mp4). At his call to action (2:28, `CTA_AT` in stuck.js) the price, the 2 bonuses and the Whop checkout appear. Local preview: `/stuck?cta=3#offer`.
+- **/stuck ends like Wyatt's Hockey IQ test.**
+  - The last screen is "There are 2 ways to fix it":
+    - 1. Build your own plan (dimmed).
+    - 2. Use Josh's proven structure (lit up): its benefits, 🎁 Free gift #1 Stretch routines, 🎁 Free gift #2 Bonus video module, Ben's muscle-up clip and quote, and Michael's quote.
+  - Then "Want to see what's inside?" and the glowing button to the live landing page, where the price, the checkout and the 2 gifts are.
+  - The in-quiz checkout screen was dropped (Ben, Dec 22). It's in git history (f08491c) if wanted back.
 - **The waitlist bonus is on the main sales page.** It covers the Stretch routines and the Bonus video module. Every buy link on `/` and in the quiz goes to `plan_260bpocwoYkFm` (Hard 2 Break + Bonus Material).
 - **Tracking (`public/track.js`)** sends each event to the Whop pixel and the Meta pixel. On localhost it only logs to the console and `h2b.log`; add `?debug` on the live site to see the log there.
   - **Turn Meta on:** put the pixel ID in `META_PIXEL_ID` at the top of track.js. The CSP in vercel.json already allows Meta.

@@ -9,7 +9,7 @@
 <meta name="description" content="Take this quiz and figure out exactly why you're stuck and how to get past it. A free 60-second quiz from Trainer Josh.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preload" href="fonts/knewave.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stuck.css?v=17">
+<link rel="stylesheet" href="stuck.css?v=19">
 <script src="track.js?v=1"></script>
 </head>
 <body>
@@ -79,80 +79,39 @@
 <button class="go long" data-go="fix">So where do I get a structure?&nbsp;→</button>
 </section>
 
-<!-- 4. two choices -->
-<section id="fix" class="screen center" hidden>
-<h2>You have <em>2 choices.</em></h2>
-<div class="choice no"><b>Build it yourself</b>
-<ul><li>Guess every step</li><li>Get stuck again</li><li>Takes years</li></ul></div>
-<div class="choice yes"><b>Get it from someone who's done it</b>
-<ul><li>Every step already laid out</li><li>Years of experience, in your hands</li><li>Start today</li></ul></div>
-<button class="go long" data-go="built">So who already built it?&nbsp;→</button>
-</section>
-
-<!-- 5. Josh, real results, then the offer -->
-<section id="built" class="screen" hidden>
-<h2>I already <em>built it for you.</em></h2>
-<p class="say">I'm Josh. I've unlocked the skills you're working on. I put every step into one structure.</p>
-<ul class="ticks">
-<li>What to do</li><li>How much</li><li>How often</li><li>When to move up</li>
+<!-- 4. two ways, then the live landing page (price shows there, not here). Same flow as Wyatt's Hockey IQ test:
+     option 1 is dim and red (what they're doing now), option 2 glows (the way out), with 2 gifts and real proof. -->
+<section id="fix" class="screen" hidden>
+<p class="eyebrow" id="fix-for">Your fix</p>
+<h2>There are 2 ways <em>to fix it.</em></h2>
+<div class="choice no"><b>1. Build your own plan</b>
+<ul><li>Guess every step</li><li>Guess when to move up</li><li>Get stuck again, or get hurt</li></ul></div>
+<div class="choice yes"><span class="badge">The fast way</span><b>2. Use Josh's proven structure</b>
+<ul>
+<li><strong>Every step is laid out.</strong> What to do, how much, how often and when to move up.</li>
+<li><strong>Built by someone who's done it.</strong> Josh has unlocked the skills you're working on.</li>
+<li><strong>6 skills, every step from zero.</strong> Handstand, muscle-up, front lever, planche and more.</li>
+<li><strong>Ask Josh questions any time.</strong> You're never stuck alone.</li>
+<li><strong>Pay once.</strong> No subscription.</li>
+<li class="gift"><strong>Free gift #1: Stretch routines.</strong> Josh's daily warm-up and rest-day stretch, with a PDF.</li>
+<li class="gift"><strong>Free gift #2: Bonus video module.</strong> Stretching after training and rest-day mobility.</li>
 </ul>
-<p class="small-line">For every step of every skill.</p>
-<ul class="ticks solo"><li>And you can ask me any question, any time.</li></ul>
-<p class="eyebrow proof-h">Real results</p>
-<figure class="quote vid">
-<figcaption class="who"><span class="avatar" aria-hidden="true">B</span><span><b>Ben</b><small>Muscle-up · 2 weeks in</small></span></figcaption>
-<div class="pair">
+<figure class="proof vid">
 <div class="clip"><video data-proof src="media/proof-muscleup.mp4?v=1" poster="media/proof-muscleup.jpg?v=1" muted playsinline webkit-playsinline loop preload="none" aria-label="Ben doing a muscle-up"></video></div>
-<blockquote class="key">&ldquo;After only 2 weeks of using the program, I fully unlocked the muscle-up. Insane.&rdquo;</blockquote>
-</div>
-<p class="ctx">Ben works with Josh on Hard 2 Break.</p>
+<div><p>After only 2 weeks of using the program, I fully unlocked the muscle-up. Insane.</p>
+<figcaption><span><b>Ben</b> · works with Josh on Hard 2 Break</span></figcaption></div>
 </figure>
-<figure class="quote">
-<figcaption class="who"><img class="avatar" src="media/michael.jpg?v=1" alt="Michael" width="56" height="56" loading="lazy" decoding="async"><span><b>Michael</b><small>Hard 2 Break member · real result</small></span></figcaption>
-<blockquote class="key">&ldquo;I&rsquo;m pretty surprised at how quickly I unlocked my calisthenic movements. I got the handstand down, I can straddle planche, I can front lever.&rdquo;</blockquote>
-<details class="more">
-<summary><span class="open">See more</span><span class="close">See less</span></summary>
-<blockquote class="full">&ldquo;When I started training calisthenics, I could barely get into a handstand without using the wall. &hellip; I&rsquo;ve been working out with Josh five days a week on the calisthenics program, and I&rsquo;ve done just a little bit of my own time doing handstand training. I&rsquo;m pretty surprised at how quickly I unlocked my calisthenic movements &hellip; I got the handstand down, I can straddle planche, I can front lever.&rdquo;</blockquote>
-<p class="ctx">Michael trained with Josh&rsquo;s program 5 days a week, plus a little extra handstand practice on his own.</p>
-</details>
+<figure class="proof">
+<p>I'm pretty surprised at how quickly I unlocked my calisthenic movements. I got the handstand down, I can straddle planche, I can front lever.</p>
+<figcaption><img class="avatar" src="media/michael.jpg?v=1" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>Michael</b> · Hard 2 Break member</span></figcaption>
 </figure>
-<button class="go long" id="to-offer" data-go="offer">Show me the proven plan&nbsp;→</button>
-</section>
-
-<!-- 6. the offer, inside the quiz: their problem -> the fix -> the program. Josh's video, then the price at his call to action -->
-<section id="offer" class="screen" hidden>
-<p class="eyebrow">Your plan</p>
-<h2>Here's how you <em>get unstuck.</em></h2>
-<ol class="path">
-<li><span>Your problem</span><b id="o-problem"></b></li>
-<li><span>The fix</span><b>Follow a structure.</b></li>
-<li><span>The structure</span><b>Hard 2 Break</b></li>
-</ol>
-<div class="vsl"><div class="frame">
-<video data-vsl data-defer data-pitch src="media/promo.mp4?v=2" poster="media/promo-poster.jpg" playsinline webkit-playsinline preload="metadata"></video>
-<button class="sound" type="button" data-sound hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg><span>Tap for sound</span></button>
-<div class="vbar" aria-hidden="true"><i data-vbar></i></div>
-</div></div>
-<p class="wait" id="o-wait">Watch Josh. Your plan shows up right after.</p>
-<div class="buy" id="o-buy" hidden>
-<h3>Everything you need. <em>One place.</em></h3>
-<ul class="ticks">
-<li>6 skills, every step from zero</li>
-<li>What to do, how much, how often and when to move up</li>
-<li>Josh's video for every move</li>
-<li>Ask Josh any question, any time</li>
-</ul>
-<div class="gift"><span>+ 2 free bonuses</span>
-<ul class="ticks"><li>Stretch routines <small>Daily warm-up and rest-day stretch, with a PDF</small></li><li>Bonus video module <small>Stretching after training and rest-day mobility</small></li></ul></div>
-<div class="price"><span>Bought separately <s>$120</s></span><span>Today <b>$68</b></span></div>
-<a class="cta" id="buy" href="https://whop.com/checkout/plan_260bpocwoYkFm">Get the plan &nbsp;<span>$68</span></a>
-<p class="micro">One payment · No subscription · All sales are final<br>Card, Apple Pay or Google Pay</p>
-<a class="plain" id="to-page" href="https://www.hardtobreakprogram.com/">See everything that's inside</a>
 </div>
+<p class="hook">Every step of every skill, in one place. <em>Want to see what's inside?</em></p>
+<a class="cta glow" id="to-program" href="https://www.hardtobreakprogram.com/">Show me Josh's structure →</a>
+<p class="meta">Look inside first. Decide after.</p>
 </section>
 </main>
 <noscript><p class="noscript">This quiz needs JavaScript to run.</p></noscript>
 <script src="inapp.js?v=3"></script>
-<script src="vsl.js?v=4"></script>
-<script type="module" src="stuck.js?v=9"></script>
+<script type="module" src="stuck.js?v=10"></script>
 </body></html>

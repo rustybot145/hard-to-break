@@ -5,9 +5,8 @@
 // themselves: they make it up as they go. Every screen after that repeats one idea: you can't progress without structure.
 // 6 questions -> email -> result: your problem, why you're stuck, what you can do today (a workout)
 // -> "But what can I do in the future?" -> stop guessing, follow a structure, every step needs its own -> "Where do I
-// get one?" -> 2 choices (build it yourself or get it from someone who's done it) -> "Who built it?" -> Josh + real
-// results (Ben's muscle-up clip, Michael) -> the offer, in the quiz: problem -> fix -> Hard 2 Break, Josh's
-// video, then the price, the 2 waitlist bonuses and the Whop checkout at his call to action.
+// get one?" -> "There are 2 ways to fix it" (Wyatt's layout: build your own, dim; Josh's proven structure, lit up, with
+// 2 free gifts, Ben's muscle-up clip and Michael's quote) -> the live landing page (price and checkout are there).
 // Every screen ends on an open question, and the button is the answer.
 // The 4 reasons are coaching calls from the answers, not scores. ALL COPY IS A DRAFT IN JOSH'S NAME (needs his OK).
 
@@ -19,7 +18,6 @@ let qi = 0, picks = [], key = null;
 // Tracking (track.js: Whop pixel + Meta pixel, live site only; logged to the console here). Every screen, every answer,
 // the email, the video and the buy click, so the drop-off at each step shows up.
 const track = (...a) => window.h2b?.track(...a);
-const PLAN = "plan_260bpocwoYkFm"; // Hard 2 Break + Bonus Material (the waitlist plan: program + stretch routines + bonus video module), $68
 
 // Questions 1-5 add points to the 4 reasons. Highest total wins; a tie goes to question 3 (what happens when they try).
 const QUESTIONS = [
@@ -107,7 +105,7 @@ const RESULTS = {
   }),
 };
 
-const SCREENS = ["intro", "quiz", "save", "result", "bridge", "fix", "built", "offer"];
+const SCREENS = ["intro", "quiz", "save", "result", "bridge", "fix"];
 
 // Screen changes: the old screen fades up and out, the new one rises in with its blocks staggered. Reduced motion: instant.
 let current = null, swapT = 0;
@@ -126,12 +124,12 @@ function show(name) {
   };
   // Front-loaded: big jumps on the first questions, small ones near the end, so it feels quick.
   const Q = [14, 24, 33, 41, 48, 55];
-  const AT = { intro: 4, save: 62, result: 70, bridge: 80, fix: 87, built: 94, offer: 100 };
+  const AT = { intro: 4, save: 62, result: 74, bridge: 87, fix: 100 };
   el("progress").style.width = (name === "quiz" ? Q[qi] : AT[name]) + "%";
-  const label = { intro: "Stuck quiz", quiz: "Question " + (qi + 1) + " of " + QUESTIONS.length, save: "Your result", result: "Your result", bridge: "The future", fix: "Your choice", built: "Real results", offer: "Your plan" }[name];
+  const label = { intro: "Stuck quiz", quiz: "Question " + (qi + 1) + " of " + QUESTIONS.length, save: "Your result", result: "Your result", bridge: "The future", fix: "Your fix" }[name];
   const bl = el("bar-label");
   if (bl.textContent !== label) { bl.classList.remove("flip"); void bl.offsetWidth; bl.classList.add("flip"); bl.textContent = label; }
-  if (name !== current && name !== "quiz") track("quiz_screen_" + name, { result: key || undefined }, name === "offer" ? "ViewContent" : undefined);
+  if (name !== current && name !== "quiz") track("quiz_screen_" + name, { result: key || undefined }, name === "fix" ? "ViewContent" : undefined);
   clearTimeout(swapT);
   if (prev && prev !== next && OUT_MS) { prev.classList.add("leave"); swapT = setTimeout(swap, OUT_MS); }
   else swap();
@@ -178,7 +176,7 @@ function fill() {
   [el("r-do").textContent, el("r-much").textContent, el("r-often").textContent] = r.work;
   el("r-then").textContent = r.work[3];
   el("b-ready").textContent = READY[picks[3]];
-  el("o-problem").textContent = r.title;
+  el("fix-for").textContent = "Your problem: " + r.title[0].toLowerCase() + r.title.slice(1).replace(/\.$/, "");
 }
 
 // ---------- email ----------
@@ -208,11 +206,7 @@ el("save-form").addEventListener("submit", async (e) => {
 el("start").onclick = () => { track("quiz_start"); qi = 0; question(); };
 el("q-back").onclick = () => { if (qi > 0) { qi--; question(); } };
 el("skip").onclick = () => { track("quiz_skip_email", { result: key }); show("result"); };
-for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => {
-  // the tap that opens the offer also starts Josh's video, with sound (browsers allow sound only right after a tap)
-  if (b.dataset.go === "offer") pitch.start?.();
-  show(b.dataset.go);
-};
+for (const b of document.querySelectorAll("[data-go]")) b.onclick = () => show(b.dataset.go);
 
 // ---------- real results: the short clips play (muted, looping) only while on screen ----------
 const noAuto = reduce || window.H2B_NOINLINE; // TikTok's browser would throw an autoplaying clip into fullscreen
@@ -226,43 +220,11 @@ proofs.forEach((v) => {
   v.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause()));
   v.addEventListener("playing", () => { if (!proofSeen) { proofSeen = true; track("quiz_proof_video"); } });
 });
-document.querySelector("#built .more")?.addEventListener("toggle", (e) => e.target.open && track("quiz_see_more"));
+// the button goes to the live landing page (price, checkout and the 2 gifts are there)
+if (!LIVE) el("to-program").href = "/"; // local preview: the local landing page (with the gifts), not the live one
+el("to-program").addEventListener("click", () => track("quiz_to_sales_page", { result: key }));
 
-// ---------- the offer: Josh's video, then the price at his call to action ----------
-// Same rule as the guide: no price until Josh says it. He says "get the Hard to Break program" at 2:28 of promo.mp4.
-// After that the plan stays shown, also on a later visit. If the video can't load, the plan shows right away.
-const pitch = document.querySelector("video[data-pitch]");
-const quick = !LIVE && location.search.match(/[?&]cta=(\d+)/); // local preview: ?cta=3 for a short wait
-const CTA_AT = quick ? +quick[1] : 148;
-const SEEN = "h2b-stuck-offer";
-function reveal(why) {
-  const buy = el("o-buy"); if (!buy.hidden) return;
-  buy.hidden = false; el("o-wait").hidden = true;
-  el("offer").classList.add("open");
-  try { localStorage.setItem(SEEN, "1"); } catch {}
-  track("quiz_offer_shown", { result: key, why });
-  if (why === "cta") setTimeout(() => buy.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 50);
-}
-const hit = new Set();
-pitch.addEventListener("timeupdate", () => {
-  if (pitch.currentTime >= CTA_AT) reveal("cta");
-  if (!pitch.duration || pitch.muted) return; // the muted preview doesn't count as watching
-  for (const p of [10, 25, 50, 75]) if (!hit.has(p) && pitch.currentTime / pitch.duration >= p / 100) { hit.add(p); track("quiz_video_" + p, { result: key }); }
-});
-pitch.addEventListener("play", () => { if (!pitch.muted && !hit.has(0)) { hit.add(0); track("quiz_video_play", { result: key }); } });
-pitch.addEventListener("ended", () => reveal("cta"));
-pitch.addEventListener("error", () => reveal("no_video"));
-try { if (localStorage.getItem(SEEN)) reveal("seen_before"); } catch {}
-
-const buy = el("buy");
-buy.href = window.h2b ? h2b.checkout(buy.href) : buy.href;
-buy.addEventListener("click", () => {
-  buy.classList.add("loading"); // Whop takes a moment to load: react right away
-  track("checkout_quiz", { result: key, value: 68, currency: "USD", variant_id: PLAN, content_ids: [PLAN], content_type: "product" }, "InitiateCheckout");
-});
-addEventListener("pageshow", () => buy.classList.remove("loading"));
-el("to-page").addEventListener("click", () => track("quiz_to_sales_page", { result: key }));
 // Local preview only: /stuck#bridge, #fix, #built or #result jumps to that screen with sample answers.
 const jump = location.hash.slice(1);
-if (!LIVE && ["result", "bridge", "fix", "built", "offer"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
+if (!LIVE && ["result", "bridge", "fix"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
 else { track("quiz_view"); show("intro"); }
