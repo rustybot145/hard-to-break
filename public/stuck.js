@@ -270,7 +270,7 @@ const closeM = () => { mv.pause(); if (md.open) md.close(); };
 md.addEventListener("click", (e) => { if (e.target === md || e.target.closest("[data-close]")) closeM(); });
 md.addEventListener("close", () => mv.pause());
 
-// Local preview only: /stuck#bridge, #fix, #built or #result jumps to that screen with sample answers.
+// Local preview only: /guide#bridge, #fix, #built or #result jumps to that screen with sample answers.
 const jump = location.hash.slice(1);
 if (!LIVE && ["result", "bridge", "fix"].includes(jump)) { picks = [3, 0, 0, 3, 3, 2]; qi = LAST; score(); show(jump); }
 else { track("quiz_view"); show("intro"); }

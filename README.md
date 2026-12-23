@@ -7,11 +7,11 @@ Everything online at **https://www.hardtobreakprogram.com** for Josh Heald's **H
 | `/` | Main sales page | `plan_G1ImiXXj5pKK3` |
 | `/stretch` | Sales page for people coming from the free guide (+ stretch routines, blue) | `plan_QEyMeXVQDgVlu` |
 | `/bonus` | Sales page with the 2 bonuses, linked from the waitlist emails and stories (purple) | `plan_260bpocwoYkFm` |
-| `/guide` | Free step-by-step guide (handstand, front lever, muscle-up, from his public reels only). No popup or promo video: it reads as completely free. The finish screen has the PDF, the program offer (→ `/stretch`) and an optional review link (Whop free product page) | |
+| `/guide` | The free product: the "Stuck on a step?" quiz (public/guide.html, with stuck.css and stuck.js). ManyChat sends people here. The old step-by-step guide page was replaced on Dec 22; it is in git history. | |
 | `/builder`, `/gear`, `/recovery` | Tools embedded in the Whop program (Workout Builder, Recommended Gear, Stretch Routines). Only whop.com may frame them | |
 | `/terms`, `/privacy` | Terms of Use and Privacy Policy | |
 
-Old links still work: `/waitlist` → `/`, `/offer` → `/guide`, `hard-to-break.vercel.app` → the domain.
+Old links still work: `/waitlist` → `/`, `/offer` → `/guide`, `/stuck` → `/guide`, `hard-to-break.vercel.app` → the domain.
 
 ## Files
 
@@ -44,7 +44,7 @@ Checked with axe-core (WCAG 2.2 AA) at phone and laptop sizes, including the gui
 - The free guide uses only his public Instagram content, never the paid lessons.
 - Don't call anything "AI" unless it calls a model (the Workout Builder doesn't).
 
-## Free quiz: "Stuck on a step?" (/stuck)
+## Free quiz: "Stuck on a step?" (/guide)
 6 broad questions → email (or skip) → why you're stuck + workout + 3 next steps → live landing page.
 Emails: `POST /api/lead {email, source: "quiz", result, picks}` saves the Resend contact and sends 3 plain-text emails (now, +1 day, +2 days). The copy is in `api/_quiz.js`. Result titles must match `public/stuck.js`, and `node test-lead.js` checks this.
 Env (Vercel): `RESEND_API_KEY`, `RESEND_FROM` (both needed; the API returns 503 without them), optional `RESEND_QUIZ_SEGMENT_ID` (quiz leads list, falls back to `RESEND_SEGMENT_ID`).
